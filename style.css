@@ -1,0 +1,609 @@
+/* ================= FONTES ================= */
+
+@font-face {
+  font-family: 'Perandory';
+  src: url('fonts/PerandorySemiCondensed.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Amoresa';
+  src: url('fonts/Andrey Sharonov - Amoresa Regular.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Garet';
+  src: url('fonts/Garet-Heavy.otf') format('opentype');
+}
+
+/* ================= VARIÁVEIS ================= */
+
+:root {
+  --vermelho: #e30613;
+  --preto: #000;
+  --branco: #fff;
+  --cinza-claro: #f3f3f3;
+  --raio: 20px;
+}
+
+/* ================= RESET ================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: var(--preto);
+  font-family: 'Garet', sans-serif;
+}
+
+img {
+  display: block;
+}
+
+/* ================= CONTAINER ================= */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  background: var(--preto);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--branco);
+  font-family: 'Perandory';
+  font-size: 26px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+}
+
+.menu a {
+  color: var(--branco);
+  text-decoration: none;
+  margin: 0 15px;
+  font-family: 'Garet';
+  font-size: 16px;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+}
+
+.menu a:hover {
+  color: var(--vermelho);
+}
+
+.btn-visita {
+  background: var(--vermelho);
+  color: var(--branco);
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-family: 'Garet';
+  font-size: 14px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-visita:hover {
+  background: var(--branco);
+  color: var(--vermelho);
+}
+
+/* ================= IMAGENS / ESPAÇOS RESERVADOS ================= */
+
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: #1a1a1a;
+  aspect-ratio: 4 / 3;
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Enquanto a foto não existir, mostra um quadro com o nome do arquivo esperado */
+.media.vazio img {
+  display: none;
+}
+
+.media.vazio {
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.04) 0 12px, transparent 12px 24px),
+    #1a1a1a;
+}
+
+.media.vazio::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255,255,255,0.45);
+  font-family: 'Garet';
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.light .media.vazio {
+  background:
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.05) 0 12px, transparent 12px 24px),
+    #e2e2e2;
+}
+
+.light .media.vazio::after {
+  color: rgba(0,0,0,0.4);
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  position: relative;
+  height: 560px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+
+.hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.1) 60%);
+  z-index: 1;
+}
+
+.hero-media.vazio::after {
+  align-items: start;
+  padding-top: 40px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 90px;
+  color: var(--branco);
+}
+
+.hero-titulo {
+  font-family: 'Perandory';
+  font-size: 72px;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.hero-titulo::first-letter {
+  font-family: 'Amoresa';
+  font-size: 1.3em;
+}
+
+.hero-sub {
+  font-family: 'Garet';
+  font-size: 16px;
+  margin-top: 16px;
+  max-width: 460px;
+}
+
+/* ================= SECTIONS ================= */
+
+.section {
+  padding: 100px 0;
+}
+
+.rounded-top {
+  border-radius: 40px 40px 0 0;
+  margin-top: -40px;
+  position: relative;
+  z-index: 3;
+}
+
+.light {
+  background: var(--cinza-claro);
+}
+
+.red {
+  background: var(--vermelho);
+}
+
+.black {
+  background: var(--preto);
+}
+
+.white {
+  color: var(--branco);
+}
+
+/* ================= TÍTULOS ================= */
+
+.titulo {
+  font-family: 'Perandory';
+  font-size: 72px;
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.titulo::first-letter {
+  font-family: 'Amoresa';
+  font-size: 1.3em;
+}
+
+/* ================= TEXTOS ================= */
+
+.texto-formatado {
+  max-width: 900px;
+  margin: 0 auto 70px auto;
+  font-family: 'Garet';
+  font-size: 22.7px;
+  line-height: 1.4;
+  letter-spacing: -0.88px;
+  text-align: justify;
+}
+
+.texto-formatado p {
+  margin-bottom: 32px;
+}
+
+.texto-formatado p:last-child {
+  margin-bottom: 0;
+}
+
+.texto-white {
+  color: var(--branco);
+}
+
+/* ================= HISTÓRIA ================= */
+
+.numeros {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 900px;
+  margin: 0 auto 70px;
+  border-top: 2px solid var(--preto);
+  border-bottom: 2px solid var(--preto);
+}
+
+.numeros li {
+  padding: 24px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.numeros li + li {
+  border-left: 2px solid var(--preto);
+}
+
+.numeros strong {
+  font-family: 'Perandory';
+  font-size: 36px;
+  font-weight: normal;
+  color: var(--vermelho);
+}
+
+.numeros span {
+  font-family: 'Garet';
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.pilares {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 60px;
+}
+
+.pilares li {
+  font-family: 'Garet';
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--branco);
+  background: var(--preto);
+  padding: 12px 28px;
+  border-radius: 25px;
+}
+
+/* ================= EVENTOS ================= */
+
+.eventos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-bottom: 90px;
+}
+
+.evento {
+  color: var(--branco);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.evento h3 {
+  font-family: 'Perandory';
+  font-size: 30px;
+  font-weight: normal;
+  margin-top: 10px;
+}
+
+.evento p {
+  font-family: 'Garet';
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.75);
+}
+
+.evento.destaque h3 {
+  color: var(--vermelho);
+}
+
+.escola {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 0;
+  border-top: 2px solid var(--vermelho);
+  border-bottom: 2px solid var(--vermelho);
+}
+
+.escola-titulo {
+  font-family: 'Perandory';
+  font-size: 44px;
+  font-weight: normal;
+  color: var(--branco);
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.escola .texto-formatado {
+  margin-bottom: 40px;
+}
+
+.frase {
+  font-family: 'Garet';
+  font-size: 22.7px;
+  letter-spacing: -0.88px;
+  color: var(--vermelho);
+  text-align: center;
+}
+
+/* ================= SUBTÍTULOS ================= */
+
+.subtitulo {
+  font-family: 'Garet';
+  color: var(--branco);
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 90px 0 40px;
+  text-align: center;
+}
+
+/* ================= GRID ================= */
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.retrato {
+  aspect-ratio: 3 / 4;
+}
+
+.produto {
+  aspect-ratio: 1 / 1;
+}
+
+/* ================= CAROUSEL ================= */
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--raio);
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.red .media.vazio {
+  background:
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.08) 0 12px, transparent 12px 24px),
+    #b8050f;
+}
+
+.prev,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  font-size: 22px;
+  width: 52px;
+  height: 52px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 2;
+  transition: background 0.2s;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.prev:hover,
+.next:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+.dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 2;
+}
+
+.dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: background 0.2s, width 0.2s;
+}
+
+.dots button.ativo {
+  background: var(--branco);
+  width: 28px;
+  border-radius: 5px;
+}
+
+/* ================= RODAPÉ ================= */
+
+.rodape {
+  background: var(--preto);
+  border-top: 1px solid #222;
+  padding: 40px 0;
+  color: rgba(255,255,255,0.6);
+  font-family: 'Garet';
+  font-size: 14px;
+}
+
+.rodape-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rodape a {
+  color: var(--branco);
+  text-decoration: none;
+}
+
+.rodape a:hover {
+  color: var(--vermelho);
+}
+
+/* ================= RESPONSIVO ================= */
+
+@media (max-width: 900px) {
+  .nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .eventos-grid,
+  .grid-3 {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .eventos-grid {
+    margin-bottom: 70px;
+  }
+
+  .numeros {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .numeros li:nth-child(3) {
+    border-left: none;
+  }
+
+  .numeros li:nth-child(n+3) {
+    border-top: 2px solid var(--preto);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    position: static;
+  }
+
+  .nav-inner {
+    justify-content: center;
+  }
+
+  html {
+    scroll-padding-top: 0;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .hero {
+    height: 480px;
+  }
+
+  .slide {
+    aspect-ratio: 4 / 3;
+  }
+
+  .menu a {
+    margin: 0 8px;
+  }
+}
