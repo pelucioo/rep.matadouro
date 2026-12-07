@@ -42,9 +42,9 @@
       <h2 class="titulo">História</h2>
 
       <ul class="numeros">
-        <li><strong>1991</strong><span>ano de fundação</span></li>
-        <li><strong>35</strong><span>anos de história</span></li>
-        <li><strong>120+</strong><span>moradores</span></li>
+        <li><strong class="contador" data-de="1900" data-ate="1991">1991</strong><span>ano de fundação</span></li>
+        <li><strong class="contador" data-ate="35">35</strong><span>anos de história</span></li>
+        <li><strong class="contador" data-ate="120" data-sufixo="+">120+</strong><span>moradores</span></li>
         <li><strong>USP · UFSCar</strong><span>universidades</span></li>
       </ul>
 
@@ -172,6 +172,39 @@ document.querySelectorAll(".media img").forEach(img => {
   if (img.complete && img.naturalWidth === 0) marcar();
   img.addEventListener("error", marcar);
 });
+
+// Contador dos números da história: sobe até o valor quando a faixa aparece na tela.
+(() => {
+  const contadores = document.querySelectorAll(".contador");
+  const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduzir || !("IntersectionObserver" in window)) return;
+
+  const duracao = 1600;
+  const suave = t => 1 - Math.pow(1 - t, 3);
+
+  function animar(el) {
+    const de = Number(el.dataset.de || 0);
+    const ate = Number(el.dataset.ate);
+    const sufixo = el.dataset.sufixo || "";
+    const inicio = performance.now();
+    function passo(agora) {
+      const t = Math.min((agora - inicio) / duracao, 1);
+      el.textContent = Math.round(de + (ate - de) * suave(t)) + (t === 1 ? sufixo : "");
+      if (t < 1) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
+  contadores.forEach(el => { el.textContent = el.dataset.de || "0"; });
+
+  const obs = new IntersectionObserver(entradas => {
+    if (entradas.some(e => e.isIntersecting)) {
+      contadores.forEach(animar);
+      obs.disconnect();
+    }
+  }, { threshold: 0.5 });
+  obs.observe(document.querySelector(".numeros"));
+})();
 
 document.querySelectorAll(".carousel").forEach(carousel => {
   const track = carousel.querySelector(".carousel-track");
