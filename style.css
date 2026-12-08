@@ -503,12 +503,12 @@ img {
 .faixa {
   display: flex;
   width: max-content;
-  animation: rolar 45s linear infinite;
+  animation: rolar 80s linear infinite;
 }
 
 .faixa.reversa {
   animation-direction: reverse;
-  animation-duration: 52s;
+  animation-duration: 92s;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -539,7 +539,7 @@ img {
 }
 
 .faixa.lenta {
-  animation-duration: 60s;
+  animation-duration: 105s;
 }
 
 @keyframes rolar {
@@ -553,7 +553,7 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faixa { animation-duration: 120s; }
+  .faixa { animation-duration: 210s; }
 }
 
 /* Depoimentos de ex-moradores, abaixo das faixas de logos */
