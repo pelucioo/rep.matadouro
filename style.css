@@ -665,3 +665,87 @@ img {
     margin: 0 8px;
   }
 }
+
+/* ================= SEÇÕES EM TELA CHEIA (computador) ================= */
+
+html:has(.presentation),
+body.presentation {
+  height: 100%;
+  overflow: hidden;
+  scroll-behavior: auto;
+}
+
+.presentation .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.slide-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  background: var(--preto);
+  isolation: isolate;
+}
+
+.presentation .slide-panel {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  outline: none;
+}
+
+.presentation .slide-panel[hidden] {
+  display: none !important;
+}
+
+.presentation .slide-panel > .container {
+  flex-shrink: 0;
+}
+
+.presentation .hero.slide-panel {
+  justify-content: flex-end;
+}
+
+.presentation .rounded-top {
+  margin-top: 0;
+}
+
+/* Última seção: conteúdo no meio e rodapé encostado embaixo */
+.presentation #produtos {
+  padding-bottom: 0;
+}
+
+.presentation #produtos > .container {
+  margin-top: auto;
+  margin-bottom: 100px;
+}
+
+.presentation #produtos > .rodape {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* Seção atual marcada no menu */
+.menu a[aria-current="location"] {
+  color: var(--vermelho);
+}
+
+/* Carrossel da Casa cabe inteiro na tela (altura disponível menos título e margens) */
+.presentation #casa {
+  padding: 60px 0;
+}
+
+.presentation #casa > .container {
+  max-width: min(1200px, calc((100dvh - var(--nav, 76px) - 120px - 250px) * 16 / 9));
+}

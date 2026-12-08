@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>República Matadouro</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
 <main id="topo">
 
   <!-- ================= HERO ================= -->
-  <section class="hero">
+  <section class="hero" id="inicio" data-slide>
     <div class="hero-carrossel" aria-roledescription="carrossel" aria-label="Fotos da República Matadouro">
       <div class="hero-slide ativo"><img src="img/capa-1.jpg" alt="Placa antiga da República Matadouro, desde 1991, 34 anos"></div>
       <div class="hero-slide"><img src="img/capa-2.jpg" alt="Moradores e amigos reunidos em uma quadra de futebol à noite"></div>
@@ -43,7 +43,7 @@
   </section>
 
   <!-- ================= HISTÓRIA ================= -->
-  <section id="historia" class="section light rounded-top">
+  <section id="historia" class="section light rounded-top" data-slide>
     <div class="container">
       <h2 class="titulo">História</h2>
 
@@ -77,7 +77,7 @@
   </section>
 
   <!-- ================= CASA ================= -->
-  <section id="casa" class="section red">
+  <section id="casa" class="section red" data-slide>
     <div class="container">
       <h2 class="titulo white">Casa</h2>
 
@@ -101,7 +101,7 @@
   </section>
 
   <!-- ================= EVENTOS ================= -->
-  <section id="eventos" class="section black">
+  <section id="eventos" class="section black" data-slide>
     <div class="container">
       <h2 class="titulo white">Eventos</h2>
 
@@ -155,7 +155,7 @@
   </section>
 
   <!-- ================= PRODUTOS ================= -->
-  <section id="produtos" class="section light">
+  <section id="produtos" class="section light" data-slide>
     <div class="container">
       <h2 class="titulo">Produtos</h2>
 
@@ -277,5 +277,6 @@ document.querySelectorAll(".carousel").forEach(carousel => {
 });
 </script>
 
+<script src="secoes.js?v=2"></script>
 </body>
 </html>
