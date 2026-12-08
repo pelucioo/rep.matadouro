@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -97,17 +97,9 @@
         <img src="img/casa7.jpg" alt="Banheiro com banheira de hidromassagem">
         <img src="img/casa8.jpg" alt="Banheiro com bancada e box">
         <img src="img/casa9.jpg" alt="Quintal">
+        <div class="casa-dots"></div>
       </div>
 
-      <div class="casa-controles">
-        <button type="button" class="casa-seta" data-dir="-1" aria-label="Foto anterior">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <p class="casa-contador" aria-live="polite"><strong>1</strong> / 9</p>
-        <button type="button" class="casa-seta" data-dir="1" aria-label="Próxima foto">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </div>
 
       <ol class="comodos" aria-label="Cômodos">
         <li><button type="button" data-foto="0" aria-current="true">sala de estar</button></li>
@@ -262,8 +254,6 @@
               </div>
             </article>
           </div>
-          <button type="button" class="dep-seta anterior" aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="dep-seta proxima" aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <div class="dep-dots" role="group" aria-label="Escolher depoimento"></div>
         </div>
       </div>
@@ -288,6 +278,29 @@ document.querySelectorAll(".media img").forEach(img => {
   if (img.complete && img.naturalWidth === 0) marcar();
   img.addEventListener("error", marcar);
 });
+
+// Padrão de todos os carrosséis: clique/toque no lado esquerdo volta, no resto avança; arrastar para o lado também troca.
+function passarComCliqueOuArraste(area, passar) {
+  let x0 = null, y0 = 0, arrastou = false;
+  const ignorar = alvo => alvo.closest(".hero-dots, .casa-dots, .dep-dots, a, button");
+  area.addEventListener("pointerdown", e => {
+    if (e.button > 0 || ignorar(e.target)) return;
+    x0 = e.clientX; y0 = e.clientY; arrastou = false;
+  });
+  area.addEventListener("pointerup", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { arrastou = true; passar(dx < 0 ? 1 : -1); }
+  });
+  area.addEventListener("pointercancel", () => { x0 = null; });
+  area.addEventListener("click", e => {
+    if (arrastou) { arrastou = false; return; }
+    if (ignorar(e.target) || String(getSelection()).length) return;
+    const r = area.getBoundingClientRect();
+    passar(e.clientX - r.left < r.width / 3 ? -1 : 1);
+  });
+}
 
 // Carrossel automático do topo: troca de foto a cada 5 segundos com transição suave.
 (() => {
@@ -316,25 +329,9 @@ document.querySelectorAll(".media img").forEach(img => {
   }
 
   // Clique ou toque na foto: lado esquerdo volta, o resto avança. Arrastar para o lado também troca.
-  const capa = document.querySelector(".hero");
-  const passar = dir => { mostrar((atual + dir + slides.length) % slides.length); reiniciar(); };
-  let x0 = null, y0 = 0, arrastou = false;
-  capa.addEventListener("pointerdown", e => {
-    if (e.button > 0 || e.target.closest(".hero-dots, a, button")) return;
-    x0 = e.clientX; y0 = e.clientY; arrastou = false;
-  });
-  capa.addEventListener("pointerup", e => {
-    if (x0 === null) return;
-    const dx = e.clientX - x0, dy = e.clientY - y0;
-    x0 = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { arrastou = true; passar(dx < 0 ? 1 : -1); }
-  });
-  capa.addEventListener("pointercancel", () => { x0 = null; });
-  capa.addEventListener("click", e => {
-    if (arrastou) { arrastou = false; return; }
-    if (e.target.closest(".hero-dots, a, button") || String(getSelection()).length) return;
-    const r = capa.getBoundingClientRect();
-    passar(e.clientX - r.left < r.width / 3 ? -1 : 1);
+  passarComCliqueOuArraste(document.querySelector(".hero"), dir => {
+    mostrar((atual + dir + slides.length) % slides.length);
+    reiniciar();
   });
 
   document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : reiniciar());
@@ -375,43 +372,40 @@ document.querySelectorAll(".media img").forEach(img => {
   obs.observe(document.querySelector(".numeros"));
 })();
 
-// Galeria da Casa: troca de foto com transição suave; setas, lista de cômodos, teclado e deslizar.
+// Galeria da Casa: mesmo padrão da capa (clique/toque, arrastar, bolinhas), mais a lista de cômodos e o teclado.
 (() => {
   const galeria = document.querySelector(".casa-galeria");
   if (!galeria) return;
   const fotos = [...galeria.querySelectorAll("img")];
   const botoes = [...document.querySelectorAll(".comodos button")];
-  const contador = document.querySelector(".casa-contador strong");
+  const dots = galeria.querySelector(".casa-dots");
   let atual = 0;
+
+  fotos.forEach((f, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Mostrar foto " + (i + 1) + ": " + f.alt);
+    b.addEventListener("click", () => mostrar(i));
+    dots.appendChild(b);
+  });
 
   function mostrar(i) {
     i = (i + fotos.length) % fotos.length;
-    if (i === atual) return;
     fotos[atual].classList.remove("ativo");
     botoes[atual].removeAttribute("aria-current");
     atual = i;
     fotos[atual].classList.add("ativo");
     botoes[atual].setAttribute("aria-current", "true");
-    contador.textContent = atual + 1;
+    dots.querySelectorAll("button").forEach((d, k) => d.classList.toggle("ativo", k === atual));
   }
 
-  document.querySelectorAll(".casa-seta").forEach(b =>
-    b.addEventListener("click", () => mostrar(atual + Number(b.dataset.dir))));
   botoes.forEach(b => b.addEventListener("click", () => mostrar(Number(b.dataset.foto))));
-
   galeria.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") { e.preventDefault(); mostrar(atual + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(atual - 1); }
   });
-
-  let x0 = null;
-  galeria.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  galeria.addEventListener("touchend", e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
-    x0 = null;
-  }, { passive: true });
+  passarComCliqueOuArraste(galeria, dir => mostrar(atual + dir));
+  mostrar(0);
 })();
 </script>
 
@@ -454,8 +448,6 @@ document.querySelectorAll(".media img").forEach(img => {
     [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(j === atual)));
   }
 
-  caixa.querySelector(".anterior").addEventListener("click", () => mostrar(atual - 1));
-  caixa.querySelector(".proxima").addEventListener("click", () => mostrar(atual + 1));
   caixa.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") { e.preventDefault(); mostrar(atual + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(atual - 1); }
@@ -477,13 +469,22 @@ document.querySelectorAll(".media img").forEach(img => {
     }
     if (horizontal) trilho.style.transform = "translateX(calc(" + (-atual * 100) + "% + " + dx + "px))";
   });
+  let arrastou = false;
   const soltar = () => {
     if (x0 === null) return;
     caixa.classList.remove("arrastando");
+    arrastou = !!horizontal;
     const limite = Math.min(80, caixa.offsetWidth * 0.15);
     mostrar(horizontal && Math.abs(dx) > limite ? atual + (dx < 0 ? 1 : -1) : atual);
     x0 = null;
   };
+  // Clique/toque: lado esquerdo volta, o resto avança (mesmo padrão da capa e da Casa)
+  caixa.addEventListener("click", e => {
+    if (arrastou) { arrastou = false; return; }
+    if (e.target.closest("button, a") || String(getSelection()).length) return;
+    const r = caixa.getBoundingClientRect();
+    mostrar(atual + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+  });
   caixa.addEventListener("pointerup", soltar);
   caixa.addEventListener("pointercancel", soltar);
 

@@ -568,7 +568,7 @@ img {
   background: var(--branco);
   border: 1px solid #ededed;
   touch-action: pan-y;
-  cursor: grab;
+  cursor: pointer;
   user-select: none;
 }
 
@@ -592,7 +592,7 @@ img {
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 56px;
   align-items: center;
-  padding: 48px 80px 64px;
+  padding: 48px 64px 64px;
 }
 
 .dep-slide .media {
@@ -626,37 +626,6 @@ img {
 
 /* Setas e indicadores no mesmo desenho dos outros carrosséis:
    setas redondas da Casa e bolinhas que viram traço do carrossel do topo */
-.dep-seta {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid var(--preto);
-  background: var(--branco);
-  color: var(--preto);
-  cursor: pointer;
-  z-index: 2;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-.dep-seta:hover {
-  background: var(--preto);
-  color: var(--branco);
-}
-}
-
-.dep-seta:active {
-  transform: translateY(-50%) scale(0.94);
-}
-
-.dep-seta.anterior { left: 16px; }
-.dep-seta.proxima { right: 16px; }
-
 .dep-dots {
   position: absolute;
   bottom: 26px;
@@ -685,16 +654,13 @@ img {
   .dep-slide {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 32px 24px 60px;
+    padding: 32px 24px 56px;
     align-items: start;
   }
   .dep-slide .media {
     width: 160px;
     justify-self: center;
   }
-  .dep-seta { top: 112px; width: 44px; height: 44px; }
-  .dep-seta.anterior { left: 12px; }
-  .dep-seta.proxima { right: 12px; }
   .depoimentos { margin-top: 60px; }
 }
 
@@ -964,53 +930,6 @@ body.presentation {
   margin-right: 14px;
 }
 
-.casa-controles {
-  grid-area: controles;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 0 48px 48px 5vw;
-}
-
-.casa-contador {
-  color: var(--branco);
-  font-family: 'Garet';
-  font-size: 16px;
-  letter-spacing: 1px;
-  min-width: 64px;
-  text-align: center;
-}
-
-.casa-contador strong {
-  font-family: 'Perandory';
-  font-size: 36px;
-  font-weight: normal;
-}
-
-.casa-seta {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 2px solid var(--branco);
-  background: transparent;
-  color: var(--branco);
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-.casa-seta:hover {
-  background: var(--branco);
-  color: var(--vermelho);
-}
-}
-
-.casa-seta:active {
-  transform: scale(0.94);
-}
-
 .casa-galeria {
   grid-area: foto;
   position: relative;
@@ -1057,9 +976,6 @@ body.presentation {
     padding-top: 40px;
   }
 
-  .casa-controles {
-    padding-bottom: 36px;
-  }
 }
 
 /* Tablet e celular: empilha título, foto, controles e cômodos */
@@ -1078,11 +994,6 @@ body.presentation {
   .casa-galeria {
     aspect-ratio: 4 / 3;
     min-height: 0;
-  }
-
-  .casa-controles {
-    padding: 24px 5% 8px;
-    justify-content: space-between;
   }
 
   .comodos {
@@ -1167,8 +1078,6 @@ button,
   user-select: none;
 }
 
-.casa-seta:active,
-.dep-seta:active,
 .btn-visita:active {
   opacity: 0.8;
 }
@@ -1311,10 +1220,6 @@ body {
     padding: 44px 5% 24px;
   }
 
-  .casa-controles {
-    padding-top: 20px;
-  }
-
   .comodos {
     padding-bottom: 56px;
   }
@@ -1389,4 +1294,74 @@ body {
   .titulo {
     font-size: min(72px, 19.5vw);
   }
+}
+
+/* ================= PADRÃO DOS CARROSSÉIS =================
+   Capa, Casa e Depoimentos: sem setas; troca com clique/toque (lado esquerdo volta) ou arrastando,
+   e as mesmas bolinhas que viram traço na foto atual */
+.casa-galeria {
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.casa-dots {
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+
+.casa-galeria::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 120px;
+  background: linear-gradient(to top, rgba(0,0,0,0.45), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.casa-dots button,
+.hero-dots button {
+  flex: none;
+}
+
+.casa-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  border: none;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: background 0.2s, width 0.2s;
+}
+
+.casa-dots button.ativo {
+  background: var(--branco);
+  width: 28px;
+}
+
+@media (max-width: 900px) {
+  .comodos {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .casa-dots {
+    left: 5%;
+    bottom: 20px;
+  }
+}
+
+/* Sem o "arrastar imagem" do navegador: o arraste é do carrossel */
+.casa-galeria img,
+.hero-slide img,
+.dep-slide img {
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
