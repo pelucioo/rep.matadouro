@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>República Matadouro</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -77,26 +77,43 @@
   </section>
 
   <!-- ================= CASA ================= -->
-  <section id="casa" class="section red" data-slide>
-    <div class="container">
-      <h2 class="titulo white">Casa</h2>
+  <section id="casa" class="section red casa" data-slide>
+    <div class="casa-layout">
+      <h2 class="titulo white casa-titulo">Casa</h2>
 
-      <div class="carousel" aria-roledescription="carrossel">
-        <div class="carousel-track">
-          <div class="slide media"><img src="img/casa2.jpg" alt="Sala de estar com TV e sofás"></div>
-          <div class="slide media vertical" style="--foto: url('img/casa1.jpg')"><img src="img/casa1.jpg" alt="Piscina"></div>
-          <div class="slide media vertical" style="--foto: url('img/casa3.jpg')"><img src="img/casa3.jpg" alt="Sala com porta de vidro para o jardim"></div>
-          <div class="slide media vertical" style="--foto: url('img/casa4.jpg')"><img src="img/casa4.jpg" alt="Sala vista da escada"></div>
-          <div class="slide media"><img src="img/casa5.jpg" alt="Cozinha"></div>
-          <div class="slide media"><img src="img/casa6.jpg" alt="Quarto"></div>
-          <div class="slide media vertical" style="--foto: url('img/casa7.jpg')"><img src="img/casa7.jpg" alt="Banheiro com banheira de hidromassagem"></div>
-          <div class="slide media vertical" style="--foto: url('img/casa8.jpg')"><img src="img/casa8.jpg" alt="Banheiro com bancada e box"></div>
-          <div class="slide media"><img src="img/casa9.jpg" alt="Quintal"></div>
-        </div>
-        <button class="prev" aria-label="Foto anterior">&#10094;</button>
-        <button class="next" aria-label="Próxima foto">&#10095;</button>
-        <div class="dots"></div>
+      <div class="casa-galeria" aria-roledescription="carrossel" aria-label="Fotos da casa" tabindex="0">
+        <img src="img/casa2.jpg" alt="Sala de estar com TV e sofás" class="ativo">
+        <img src="img/casa1.jpg" alt="Piscina">
+        <img src="img/casa3.jpg" alt="Sala com porta de vidro para o jardim">
+        <img src="img/casa4.jpg" alt="Sala vista da escada">
+        <img src="img/casa5.jpg" alt="Cozinha">
+        <img src="img/casa6.jpg" alt="Quarto">
+        <img src="img/casa7.jpg" alt="Banheiro com banheira de hidromassagem">
+        <img src="img/casa8.jpg" alt="Banheiro com bancada e box">
+        <img src="img/casa9.jpg" alt="Quintal">
       </div>
+
+      <div class="casa-controles">
+        <button type="button" class="casa-seta" data-dir="-1" aria-label="Foto anterior">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="casa-contador" aria-live="polite"><strong>1</strong> / 9</p>
+        <button type="button" class="casa-seta" data-dir="1" aria-label="Próxima foto">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <ol class="comodos" aria-label="Cômodos">
+        <li><button type="button" data-foto="0" aria-current="true">sala de estar</button></li>
+        <li><button type="button" data-foto="1">piscina</button></li>
+        <li><button type="button" data-foto="2">sala e jardim</button></li>
+        <li><button type="button" data-foto="3">escada</button></li>
+        <li><button type="button" data-foto="4">cozinha</button></li>
+        <li><button type="button" data-foto="5">quarto</button></li>
+        <li><button type="button" data-foto="6">banheira</button></li>
+        <li><button type="button" data-foto="7">banheiro</button></li>
+        <li><button type="button" data-foto="8">quintal</button></li>
+      </ol>
     </div>
   </section>
 
@@ -249,34 +266,46 @@ document.querySelectorAll(".media img").forEach(img => {
   obs.observe(document.querySelector(".numeros"));
 })();
 
-document.querySelectorAll(".carousel").forEach(carousel => {
-  const track = carousel.querySelector(".carousel-track");
-  const slides = carousel.querySelectorAll(".slide");
-  const dots = carousel.querySelector(".dots");
-  let index = 0;
+// Galeria da Casa: troca de foto com transição suave; setas, lista de cômodos, teclado e deslizar.
+(() => {
+  const galeria = document.querySelector(".casa-galeria");
+  if (!galeria) return;
+  const fotos = [...galeria.querySelectorAll("img")];
+  const botoes = [...document.querySelectorAll(".comodos button")];
+  const contador = document.querySelector(".casa-contador strong");
+  let atual = 0;
 
-  slides.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", `Ir para a foto ${i + 1}`);
-    b.addEventListener("click", () => { index = i; update(); });
-    dots.appendChild(b);
-  });
-
-  function update() {
-    track.style.transform = `translateX(-${index * 100}%)`;
-    dots.querySelectorAll("button").forEach((d, i) => d.classList.toggle("ativo", i === index));
+  function mostrar(i) {
+    i = (i + fotos.length) % fotos.length;
+    if (i === atual) return;
+    fotos[atual].classList.remove("ativo");
+    botoes[atual].removeAttribute("aria-current");
+    atual = i;
+    fotos[atual].classList.add("ativo");
+    botoes[atual].setAttribute("aria-current", "true");
+    contador.textContent = atual + 1;
   }
 
-  carousel.querySelector(".next").addEventListener("click", () => {
-    index = (index + 1) % slides.length; update();
+  document.querySelectorAll(".casa-seta").forEach(b =>
+    b.addEventListener("click", () => mostrar(atual + Number(b.dataset.dir))));
+  botoes.forEach(b => b.addEventListener("click", () => mostrar(Number(b.dataset.foto))));
+
+  galeria.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); mostrar(atual + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(atual - 1); }
   });
-  carousel.querySelector(".prev").addEventListener("click", () => {
-    index = (index - 1 + slides.length) % slides.length; update();
-  });
-  update();
-});
+
+  let x0 = null;
+  galeria.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  galeria.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
+})();
 </script>
 
-<script src="secoes.js?v=2"></script>
+<script src="secoes.js?v=3"></script>
 </body>
 </html>
