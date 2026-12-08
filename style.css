@@ -892,3 +892,46 @@ body.presentation {
   scrollbar-width: thin;
   scrollbar-color: var(--vermelho) transparent;
 }
+
+/* ================= LOGO ================= */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-brasao {
+  width: auto;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.hero-marca {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.hero-brasao {
+  width: auto;
+  height: 150px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.45));
+}
+
+@media (max-width: 600px) {
+  .hero-marca {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero-brasao {
+    height: 96px;
+  }
+
+  .logo-brasao {
+    height: 40px;
+  }
+}
