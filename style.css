@@ -513,12 +513,6 @@ img {
   animation-duration: 92s;
 }
 
-@media (hover: hover) and (pointer: fine) {
-.marquee:hover .faixa {
-  animation-play-state: paused;
-}
-}
-
 .logos {
   list-style: none;
   display: flex;
@@ -573,13 +567,11 @@ img {
 
 /* Carrossel de depoimentos (mesmo formato do portfólio): um por vez, foto à esquerda e texto à direita */
 .dep-carrossel {
+  /* largura de cada depoimento; o que sobra dos lados mostra os vizinhos */
+  --dep-w: min(720px, 100% - 260px);
+  --dep-gap: 24px;
   position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
   overflow: hidden;
-  border-radius: var(--raio);
-  background: var(--branco);
-  border: 1px solid #ededed;
   touch-action: pan-y;
   cursor: pointer;
   user-select: none;
@@ -591,6 +583,8 @@ img {
 
 .dep-trilho {
   display: flex;
+  gap: var(--dep-gap);
+  padding-left: calc((100% - var(--dep-w)) / 2);
   transition: transform .45s cubic-bezier(.25, .1, .25, 1);
 }
 
@@ -599,13 +593,24 @@ img {
 }
 
 .dep-slide {
-  flex: 0 0 100%;
+  flex: 0 0 var(--dep-w);
   min-width: 0;
+  border-radius: var(--raio);
+  background: var(--branco);
+  border: 1px solid #ededed;
+  opacity: 0.35;
+  transform: scale(0.94);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.25, .1, .25, 1);
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 56px;
+  grid-template-columns: clamp(140px, 30%, 220px) minmax(0, 1fr);
+  gap: 40px;
   align-items: center;
-  padding: 48px 64px 64px;
+  padding: 48px 56px;
+}
+
+.dep-slide.ativo {
+  opacity: 1;
+  transform: none;
 }
 
 .dep-slide .media {
@@ -640,12 +645,10 @@ img {
 /* Setas e indicadores no mesmo desenho dos outros carrosséis:
    setas redondas da Casa e bolinhas que viram traço do carrossel do topo */
 .dep-dots {
-  position: absolute;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
+  justify-content: center;
   gap: 10px;
+  margin-top: 28px;
 }
 
 .dep-dot {
@@ -667,8 +670,15 @@ img {
   .dep-slide {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 32px 24px 56px;
+    padding: 28px 22px 32px;
     align-items: start;
+  }
+
+  /* no celular o carrossel vai de ponta a ponta para os vizinhos aparecerem */
+  .dep-carrossel {
+    --dep-w: 80vw;
+    --dep-gap: 12px;
+    margin-inline: calc(50% - 50vw);
   }
   .dep-slide .media {
     width: 160px;
@@ -678,7 +688,8 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dep-trilho { transition: none; }
+  .dep-trilho,
+  .dep-slide { transition: none; }
 }
 
 /* Fotos verticais no carrossel: aparecem inteiras sobre um fundo desfocado da própria foto */
@@ -850,6 +861,17 @@ body.presentation {
 
 .presentation .rounded-top {
   margin-top: 0;
+}
+
+/* Frase de abertura de Empresas: mesmo texto corrido do site, centralizada por ser uma linha só */
+.empresas-intro {
+  max-width: 900px;
+  margin: -20px auto 50px;
+  font-family: 'Garet';
+  font-size: 22.7px;
+  line-height: 1.4;
+  letter-spacing: -0.88px;
+  text-align: center;
 }
 
 /* Última seção: conteúdo no meio e rodapé encostado embaixo */

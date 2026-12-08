@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 
@@ -182,6 +182,7 @@
   <section id="empresas" class="section light" data-slide>
     <div class="container empresas-topo">
       <h2 class="titulo">Empresas</h2>
+      <p class="empresas-intro">Veja onde alguns de nossos ex-moradores já trabalharam depois da faculdade.</p>
     </div>
 
       <div class="marquee" role="region" aria-label="Empresas por onde moradores da Matadouro já passaram">
@@ -472,10 +473,14 @@ function passarComCliqueOuArraste(area, passar) {
     dots.appendChild(b);
   });
 
+  // Depoimento atual no centro; os vizinhos aparecem dos lados, mais apagados
+  const deslocamento = () => -(slides[atual].offsetLeft - slides[0].offsetLeft);
+  window.addEventListener("resize", () => mostrar(atual));
+
   function mostrar(i) {
     atual = (i + slides.length) % slides.length;
-    trilho.style.transform = "translateX(" + (-atual * 100) + "%)";
-    slides.forEach((s, j) => { s.inert = j !== atual; s.setAttribute("aria-hidden", String(j !== atual)); });
+    trilho.style.transform = "translateX(" + deslocamento() + "px)";
+    slides.forEach((s, j) => { s.inert = j !== atual; s.setAttribute("aria-hidden", String(j !== atual)); s.classList.toggle("ativo", j === atual); });
     [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(j === atual)));
   }
 
@@ -498,7 +503,7 @@ function passarComCliqueOuArraste(area, passar) {
       if (horizontal) { caixa.setPointerCapture(e.pointerId); caixa.classList.add("arrastando"); }
       else { x0 = null; return; }
     }
-    if (horizontal) trilho.style.transform = "translateX(calc(" + (-atual * 100) + "% + " + dx + "px))";
+    if (horizontal) trilho.style.transform = "translateX(" + (deslocamento() + dx) + "px)";
   });
   let arrastou = false;
   const soltar = () => {
