@@ -94,8 +94,10 @@ img {
   transition: color 0.2s;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .menu a:hover {
   color: var(--vermelho);
+}
 }
 
 .btn-visita {
@@ -111,9 +113,11 @@ img {
   transition: background 0.2s, color 0.2s;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .btn-visita:hover {
   background: var(--branco);
   color: var(--vermelho);
+}
 }
 
 /* ================= IMAGENS / ESPAÇOS RESERVADOS ================= */
@@ -492,8 +496,10 @@ img {
   animation-duration: 52s;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .marquee:hover .faixa {
   animation-play-state: paused;
+}
 }
 
 .logos {
@@ -633,9 +639,11 @@ img {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .dep-seta:hover {
   background: var(--preto);
   color: var(--branco);
+}
 }
 
 .dep-seta:active {
@@ -728,8 +736,10 @@ img {
   text-decoration: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .rodape a:hover {
   color: var(--vermelho);
+}
 }
 
 /* ================= RESPONSIVO ================= */
@@ -935,9 +945,14 @@ body.presentation {
   transition: width 0.35s cubic-bezier(.16, 1, .3, 1), margin-right 0.35s cubic-bezier(.16, 1, .3, 1);
 }
 
-.comodos button:hover,
 .comodos button[aria-current="true"] {
   color: var(--preto);
+}
+
+@media (hover: hover) and (pointer: fine) {
+.comodos button:hover {
+  color: var(--preto);
+}
 }
 
 .comodos button[aria-current="true"]::before {
@@ -981,9 +996,11 @@ body.presentation {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .casa-seta:hover {
   background: var(--branco);
   color: var(--vermelho);
+}
 }
 
 .casa-seta:active {
@@ -1126,5 +1143,221 @@ body.presentation {
 @media (max-width: 600px) {
   .logo-brasao {
     height: 40px;
+  }
+}
+
+/* ================= CELULAR ================= */
+
+/* Toque: sem o flash cinza do navegador, resposta imediata e sem selecionar texto dos botões */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+.btn-visita,
+.menu a,
+.menu-toggle {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.casa-seta:active,
+.dep-seta:active,
+.btn-visita:active {
+  opacity: 0.8;
+}
+
+/* Em telas muito estreitas (320px) os títulos grandes passam da largura: nunca deixa a página andar para o lado */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Botão do menu: só aparece no celular */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+
+  /* Cabeçalho compacto e fixo: brasão + nome à esquerda, botão do menu à direita */
+  .navbar {
+    position: sticky;
+    top: 0;
+    padding: 12px 0;
+    padding-top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+
+  .nav-inner {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .logo-brasao {
+    height: 40px;
+    width: auto;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    border: 0;
+    background: transparent;
+    color: var(--branco);
+    cursor: pointer;
+  }
+
+  .menu-toggle svg line {
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    transform-origin: 12px 12px;
+  }
+
+  .navbar.aberto .menu-toggle .l1 { transform: translateY(5px) rotate(45deg); }
+  .navbar.aberto .menu-toggle .l2 { opacity: 0; }
+  .navbar.aberto .menu-toggle .l3 { transform: translateY(-5px) rotate(-45deg); }
+
+  /* Menu em tela cheia abaixo do cabeçalho */
+  .menu,
+  .btn-visita {
+    display: none;
+  }
+
+  .navbar.aberto .nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .navbar.aberto .menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    order: 3;
+    width: 100%;
+    min-height: calc(100svh - 72px - 120px);
+    padding-top: 16px;
+  }
+
+  .navbar.aberto .menu a {
+    margin: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .navbar.aberto .btn-visita {
+    display: block;
+    order: 4;
+    width: 100%;
+    margin-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 15px 20px;
+    text-align: center;
+  }
+
+  body.menu-aberto {
+    overflow: hidden;
+  }
+
+  /* Capa ocupa a tela inteira abaixo do cabeçalho */
+  .hero {
+    /* a História sobe 40px por cima (cantos arredondados), então soma 40px para a capa ocupar a tela toda */
+    height: calc(100svh - 72px + 40px);
+    min-height: 520px;
+    max-height: 900px;
+  }
+
+  .hero-dots {
+    bottom: 64px;
+  }
+
+  .hero-content {
+    padding-bottom: 100px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  /* Casa: menos vermelho vazio em volta do título */
+  .casa-titulo {
+    padding: 44px 5% 24px;
+  }
+
+  .casa-controles {
+    padding-top: 20px;
+  }
+
+  .comodos {
+    padding-bottom: 56px;
+  }
+
+  .comodos button {
+    min-height: 44px;
+  }
+
+  /* Eventos: cartões lado a lado, arrastando para o lado */
+  .eventos-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 82%;
+    gap: 16px;
+    max-width: none;
+    margin: 0 -5.5% 56px;
+    padding: 0 5.5%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 5.5%;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .eventos-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .evento {
+    scroll-snap-align: start;
+  }
+
+  /* Artistas: três retratos numa linha só */
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: none;
+  }
+
+  .grid-3 .media.vazio::after {
+    content: "foto";
+  }
+
+  .escola {
+    padding: 48px 0;
+  }
+
+  .depoimentos {
+    margin-top: 56px;
+  }
+
+  .rodape a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Celulares bem estreitos: aproveita mais a largura sem mexer no tamanho das letras */
+@media (max-width: 360px) {
+  .container {
+    width: 92%;
+  }
+
+  .nav-inner {
+    gap: 8px;
   }
 }

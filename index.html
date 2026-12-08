@@ -2,10 +2,11 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -13,7 +14,7 @@
   <div class="container nav-inner">
     <a href="#topo" class="logo"><img class="logo-brasao" src="img/logo.webp" alt="" width="39" height="48"><span>República <span>Matadouro</span></span></a>
 
-    <nav class="menu" aria-label="Seções">
+    <nav class="menu" id="menu-principal" aria-label="Seções">
       <a href="#historia">história</a>
       <a href="#casa">casa</a>
       <a href="#eventos">eventos</a>
@@ -21,6 +22,10 @@
     </nav>
 
     <a href="#" class="btn-visita">agende sua visita!</a>
+
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line class="l1" x1="4" y1="7" x2="20" y2="7"/><line class="l2" x1="4" y1="12" x2="20" y2="12"/><line class="l3" x1="4" y1="17" x2="20" y2="17"/></g></svg>
+    </button>
   </div>
 </header>
 
@@ -461,6 +466,34 @@ document.querySelectorAll(".media img").forEach(img => {
   caixa.addEventListener("pointercancel", soltar);
 
   mostrar(0);
+})();
+</script>
+
+<script>
+/* Menu do celular: abre em tela cheia e fecha ao escolher uma seção ou apertar Esc */
+(function () {
+  const barra = document.querySelector(".navbar");
+  const botao = barra.querySelector(".menu-toggle");
+  const abrir = sim => {
+    barra.classList.toggle("aberto", sim);
+    document.body.classList.toggle("menu-aberto", sim);
+    botao.setAttribute("aria-expanded", String(sim));
+    botao.setAttribute("aria-label", sim ? "Fechar menu" : "Abrir menu");
+  };
+  botao.addEventListener("click", () => abrir(!barra.classList.contains("aberto")));
+  // Fecha o menu antes de rolar: com a página travada o navegador não consegue ir até a seção
+  barra.querySelectorAll(".menu a, .btn-visita").forEach(a => a.addEventListener("click", e => {
+    if (!barra.classList.contains("aberto")) return;
+    abrir(false);
+    const alvo = a.hash && a.hash.length > 1 && document.querySelector(a.hash);
+    if (alvo) {
+      e.preventDefault();
+      alvo.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      history.pushState(null, "", a.hash);
+    }
+  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && barra.classList.contains("aberto")) { abrir(false); botao.focus(); } });
+  matchMedia("(min-width: 761px)").addEventListener("change", e => { if (e.matches) abrir(false); });
 })();
 </script>
 
