@@ -1360,4 +1360,11 @@ body {
   .nav-inner {
     gap: 8px;
   }
+
+  /* Só aqui (até 360px) os títulos grandes encolhem junto com a tela para não cortar;
+     de 361px para cima continuam com 72px */
+  .titulo,
+  .hero-titulo {
+    font-size: min(72px, 19.5vw);
+  }
 }
