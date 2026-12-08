@@ -173,6 +173,10 @@ img {
 
 .hero {
   position: relative;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
   height: 560px;
   display: flex;
   align-items: flex-end;

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -314,6 +314,28 @@ document.querySelectorAll(".media img").forEach(img => {
     clearInterval(timer);
     if (!reduzir) timer = setInterval(() => mostrar((atual + 1) % slides.length), 5000);
   }
+
+  // Clique ou toque na foto: lado esquerdo volta, o resto avança. Arrastar para o lado também troca.
+  const capa = document.querySelector(".hero");
+  const passar = dir => { mostrar((atual + dir + slides.length) % slides.length); reiniciar(); };
+  let x0 = null, y0 = 0, arrastou = false;
+  capa.addEventListener("pointerdown", e => {
+    if (e.button > 0 || e.target.closest(".hero-dots, a, button")) return;
+    x0 = e.clientX; y0 = e.clientY; arrastou = false;
+  });
+  capa.addEventListener("pointerup", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { arrastou = true; passar(dx < 0 ? 1 : -1); }
+  });
+  capa.addEventListener("pointercancel", () => { x0 = null; });
+  capa.addEventListener("click", e => {
+    if (arrastou) { arrastou = false; return; }
+    if (e.target.closest(".hero-dots, a, button") || String(getSelection()).length) return;
+    const r = capa.getBoundingClientRect();
+    passar(e.clientX - r.left < r.width / 3 ? -1 : 1);
+  });
 
   document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : reiniciar());
   mostrar(0);
