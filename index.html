@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -230,22 +230,36 @@
 
       <div class="depoimentos">
         <h3 class="depoimentos-titulo">Depoimentos de ex-moradores</h3>
-        <div class="depoimentos-grid">
-          <figure class="depoimento">
-            <div class="media" data-label="img/depoimento1.jpg"><img src="img/depoimento1.jpg" alt="Foto do ex-morador" loading="lazy"></div>
-            <blockquote>Texto do depoimento do ex-morador.</blockquote>
-            <figcaption><strong>Nome do ex-morador</strong><span>Turma · empresa</span></figcaption>
-          </figure>
-          <figure class="depoimento">
-            <div class="media" data-label="img/depoimento2.jpg"><img src="img/depoimento2.jpg" alt="Foto do ex-morador" loading="lazy"></div>
-            <blockquote>Texto do depoimento do ex-morador.</blockquote>
-            <figcaption><strong>Nome do ex-morador</strong><span>Turma · empresa</span></figcaption>
-          </figure>
-          <figure class="depoimento">
-            <div class="media" data-label="img/depoimento3.jpg"><img src="img/depoimento3.jpg" alt="Foto do ex-morador" loading="lazy"></div>
-            <blockquote>Texto do depoimento do ex-morador.</blockquote>
-            <figcaption><strong>Nome do ex-morador</strong><span>Turma · empresa</span></figcaption>
-          </figure>
+        <div class="dep-carrossel" role="region" aria-roledescription="carousel" aria-label="Depoimentos de ex-moradores" tabindex="0">
+          <div class="dep-trilho">
+            <article class="dep-slide" role="group" aria-roledescription="slide" aria-label="1 de 3">
+              <div class="media" data-label="img/depoimento1.jpg"><img src="img/depoimento1.jpg" alt="Foto do ex-morador" loading="lazy" draggable="false"></div>
+              <div class="dep-texto">
+                <blockquote>Texto do depoimento do ex-morador.</blockquote>
+                <p class="dep-nome">Nome do ex-morador</p>
+                <p class="dep-turma">Turma · empresa</p>
+              </div>
+            </article>
+            <article class="dep-slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+              <div class="media" data-label="img/depoimento2.jpg"><img src="img/depoimento2.jpg" alt="Foto do ex-morador" loading="lazy" draggable="false"></div>
+              <div class="dep-texto">
+                <blockquote>Texto do depoimento do ex-morador.</blockquote>
+                <p class="dep-nome">Nome do ex-morador</p>
+                <p class="dep-turma">Turma · empresa</p>
+              </div>
+            </article>
+            <article class="dep-slide" role="group" aria-roledescription="slide" aria-label="3 de 3">
+              <div class="media" data-label="img/depoimento3.jpg"><img src="img/depoimento3.jpg" alt="Foto do ex-morador" loading="lazy" draggable="false"></div>
+              <div class="dep-texto">
+                <blockquote>Texto do depoimento do ex-morador.</blockquote>
+                <p class="dep-nome">Nome do ex-morador</p>
+                <p class="dep-turma">Turma · empresa</p>
+              </div>
+            </article>
+          </div>
+          <button type="button" class="dep-seta anterior" aria-label="Depoimento anterior">‹</button>
+          <button type="button" class="dep-seta proxima" aria-label="Próximo depoimento">›</button>
+          <div class="dep-dots" role="group" aria-label="Escolher depoimento"></div>
         </div>
       </div>
       </div>
@@ -384,6 +398,69 @@ document.querySelectorAll(".media img").forEach(img => {
     copia.querySelectorAll("img").forEach(i => { i.alt = ""; i.loading = "eager"; });
     faixa.appendChild(copia);
   });
+})();
+</script>
+
+<script>
+/* Depoimentos: um por vez; arraste para o lado (mouse ou dedo), setas, bolinhas ou teclado */
+(function () {
+  const caixa = document.querySelector(".dep-carrossel");
+  if (!caixa) return;
+  const trilho = caixa.querySelector(".dep-trilho");
+  const slides = [...trilho.children];
+  const dots = caixa.querySelector(".dep-dots");
+  let atual = 0;
+
+  slides.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dep-dot";
+    b.setAttribute("aria-label", "Depoimento " + (i + 1));
+    b.addEventListener("click", () => mostrar(i));
+    dots.appendChild(b);
+  });
+
+  function mostrar(i) {
+    atual = (i + slides.length) % slides.length;
+    trilho.style.transform = "translateX(" + (-atual * 100) + "%)";
+    slides.forEach((s, j) => { s.inert = j !== atual; s.setAttribute("aria-hidden", String(j !== atual)); });
+    [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(j === atual)));
+  }
+
+  caixa.querySelector(".anterior").addEventListener("click", () => mostrar(atual - 1));
+  caixa.querySelector(".proxima").addEventListener("click", () => mostrar(atual + 1));
+  caixa.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); mostrar(atual + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(atual - 1); }
+  });
+
+  // Arrastar: o depoimento acompanha o mouse/dedo e troca ao soltar se andou o bastante
+  let x0 = null, y0 = 0, dx = 0, horizontal = null;
+  caixa.addEventListener("pointerdown", e => {
+    if (e.target.closest("button") || e.button > 0) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; horizontal = null;
+  });
+  caixa.addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    if (horizontal === null && Math.abs(dx) + Math.abs(e.clientY - y0) > 8) {
+      horizontal = Math.abs(dx) > Math.abs(e.clientY - y0);
+      if (horizontal) { caixa.setPointerCapture(e.pointerId); caixa.classList.add("arrastando"); }
+      else { x0 = null; return; }
+    }
+    if (horizontal) trilho.style.transform = "translateX(calc(" + (-atual * 100) + "% + " + dx + "px))";
+  });
+  const soltar = () => {
+    if (x0 === null) return;
+    caixa.classList.remove("arrastando");
+    const limite = Math.min(80, caixa.offsetWidth * 0.15);
+    mostrar(horizontal && Math.abs(dx) > limite ? atual + (dx < 0 ? 1 : -1) : atual);
+    x0 = null;
+  };
+  caixa.addEventListener("pointerup", soltar);
+  caixa.addEventListener("pointercancel", soltar);
+
+  mostrar(0);
 })();
 </script>
 

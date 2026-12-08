@@ -548,61 +548,147 @@ img {
   margin-bottom: 40px;
 }
 
-.depoimentos-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-
-.depoimento {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  padding: 32px;
+/* Carrossel de depoimentos (mesmo formato do portfólio): um por vez, foto à esquerda e texto à direita */
+.dep-carrossel {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
   border-radius: var(--raio);
   background: var(--branco);
+  border: 1px solid #ededed;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
 }
 
-.depoimento .media {
-  width: 88px;
+.dep-carrossel.arrastando {
+  cursor: grabbing;
+}
+
+.dep-trilho {
+  display: flex;
+  transition: transform .45s cubic-bezier(.25, .1, .25, 1);
+}
+
+.dep-carrossel.arrastando .dep-trilho {
+  transition: none;
+}
+
+.dep-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  padding: 48px 80px 64px;
+}
+
+.dep-slide .media {
   aspect-ratio: 1;
-  border-radius: 50%;
 }
 
-.depoimento .media.vazio::after {
+.dep-slide .media.vazio::after {
   content: "foto";
 }
 
-.depoimento blockquote {
-  flex: 1;
+.dep-texto blockquote {
   font-family: 'Garet';
   font-size: 16px;
   line-height: 1.5;
 }
 
-.depoimento figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.dep-nome {
+  margin-top: 24px;
   padding-top: 16px;
   border-top: 2px solid var(--vermelho);
-}
-
-.depoimento figcaption strong {
   font-family: 'Perandory';
   font-size: 22px;
-  font-weight: normal;
 }
 
-.depoimento figcaption span {
+.dep-turma {
+  margin-top: 4px;
   font-family: 'Garet';
   font-size: 14px;
   opacity: 0.6;
 }
 
-@media (max-width: 900px) {
-  .depoimentos-grid { grid-template-columns: 1fr; }
+.dep-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--preto);
+  font: 34px/1 Georgia, serif;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity .2s, color .2s;
+}
+
+.dep-seta:hover,
+.dep-seta:focus-visible {
+  opacity: 1;
+  color: var(--vermelho);
+}
+
+.dep-seta.anterior { left: 16px; }
+.dep-seta.proxima { right: 16px; }
+
+.dep-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+
+.dep-dot {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.dep-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c4c4c4;
+  transition: background .2s, transform .2s;
+}
+
+.dep-dot[aria-current="true"]::after {
+  background: var(--vermelho);
+  transform: scale(1.25);
+}
+
+@media (max-width: 760px) {
+  .dep-slide {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 44px 60px;
+    align-items: start;
+  }
+  .dep-slide .media {
+    width: 160px;
+    justify-self: center;
+  }
+  .dep-seta { top: 112px; }
+  .dep-seta.anterior { left: 4px; }
+  .dep-seta.proxima { right: 4px; }
   .depoimentos { margin-top: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dep-trilho { transition: none; }
 }
 
 /* Fotos verticais no carrossel: aparecem inteiras sobre um fundo desfocado da própria foto */
