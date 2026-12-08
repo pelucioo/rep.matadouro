@@ -470,8 +470,29 @@ img {
   aspect-ratio: 3 / 4;
 }
 
-.produto {
-  aspect-ratio: 1 / 1;
+.empresas-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.empresa {
+  aspect-ratio: 3 / 2;
+  background: var(--branco);
+}
+
+/* Logos inteiras, centralizadas e com respiro dentro do quadro */
+.empresa img {
+  object-fit: contain;
+  padding: 16% 18%;
+}
+
+@media (max-width: 900px) {
+  .empresas-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
 }
 
 /* Fotos verticais no carrossel: aparecem inteiras sobre um fundo desfocado da própria foto */
@@ -643,16 +664,16 @@ body.presentation {
 }
 
 /* Última seção: conteúdo no meio e rodapé encostado embaixo */
-.presentation #produtos {
+.presentation #empresas {
   padding-bottom: 0;
 }
 
-.presentation #produtos > .container {
+.presentation #empresas > .container {
   margin-top: auto;
   margin-bottom: 100px;
 }
 
-.presentation #produtos > .rodape {
+.presentation #empresas > .rodape {
   margin-top: auto;
   flex-shrink: 0;
 }
