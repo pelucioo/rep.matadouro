@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -177,20 +177,40 @@
     <div class="container">
       <h2 class="titulo">Empresas</h2>
 
-      <ul class="empresas-grid" aria-label="Empresas por onde moradores da Matadouro já passaram">
-        <li class="empresa"><img src="img/empresas/ambev.png" alt="Ambev" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/ze-delivery.png" alt="Zé Delivery" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/casas-bahia.png" alt="Grupo Casas Bahia" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/duracell.png" alt="Duracell" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/fleury.png" alt="Grupo Fleury" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/cogna.png" alt="Cogna Educação" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/electrolux.png" alt="Electrolux" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/faber-castell.png" alt="Faber-Castell" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/arco.png" alt="Arco Educação" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/embraer.png" alt="Embraer" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/andritz.png" alt="Andritz" loading="lazy"></li>
-        <li class="empresa"><img src="img/empresas/bradesco.png" alt="Bradesco" loading="lazy"></li>
-      </ul>
+      <div class="marquee" role="region" aria-label="Empresas por onde moradores da Matadouro já passaram">
+        <div class="faixa">
+          <ul class="logos">
+            <li class="empresa"><img src="img/empresas/ambev.png" alt="Ambev" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/ze-delivery.png" alt="Zé Delivery" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/casas-bahia.png" alt="Grupo Casas Bahia" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/duracell.png" alt="Duracell" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/fleury.png" alt="Grupo Fleury" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/cogna.png" alt="Cogna Educação" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/electrolux.png" alt="Electrolux" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/faber-castell.png" alt="Faber-Castell" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/arco.png" alt="Arco Educação" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/embraer.png" alt="Embraer" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/andritz.png" alt="Andritz" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/bradesco.png" alt="Bradesco" loading="lazy"></li>
+          </ul>
+        </div>
+        <div class="faixa reversa">
+          <ul class="logos" aria-hidden="true">
+            <li class="empresa"><img src="img/empresas/electrolux.png" alt="Electrolux" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/faber-castell.png" alt="Faber-Castell" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/arco.png" alt="Arco Educação" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/embraer.png" alt="Embraer" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/andritz.png" alt="Andritz" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/bradesco.png" alt="Bradesco" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/ambev.png" alt="Ambev" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/ze-delivery.png" alt="Zé Delivery" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/casas-bahia.png" alt="Grupo Casas Bahia" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/duracell.png" alt="Duracell" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/fleury.png" alt="Grupo Fleury" loading="lazy"></li>
+            <li class="empresa"><img src="img/empresas/cogna.png" alt="Cogna Educação" loading="lazy"></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -316,6 +336,19 @@ document.querySelectorAll(".media img").forEach(img => {
 })();
 </script>
 
-<script src="secoes.js?v=3"></script>
+<script>
+/* Empresas: faixas de logos em movimento contínuo (param com o mouse em cima) */
+(function () {
+  document.querySelectorAll(".marquee .faixa").forEach(faixa => {
+    const lista = faixa.querySelector(".logos");
+    const copia = lista.cloneNode(true);
+    copia.setAttribute("aria-hidden", "true");
+    copia.querySelectorAll("img").forEach(i => { i.alt = ""; i.loading = "eager"; });
+    faixa.appendChild(copia);
+  });
+})();
+</script>
+
+<script src="secoes.js?v=4"></script>
 </body>
 </html>
