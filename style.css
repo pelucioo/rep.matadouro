@@ -10,9 +10,20 @@
   src: url('fonts/Andrey Sharonov - Amoresa Regular.otf') format('opentype');
 }
 
+/* Garet em dois pesos: Book (leve) nos textos corridos, Heavy (pesada) nos destaques */
+@font-face {
+  font-family: 'Garet';
+  src: url('fonts/Garet-Book.woff2') format('woff2'),
+       url('fonts/Garet-Book.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Garet';
   src: url('fonts/Garet-Heavy.otf') format('opentype');
+  font-weight: 800;
+  font-display: swap;
 }
 
 /* ================= VARIÁVEIS ================= */
@@ -1401,4 +1412,21 @@ body {
   .comodos {
     padding-top: 8px;
   }
+}
+
+/* ================= PESOS DA GARET =================
+   Textos corridos (História, eventos, depoimentos, rodapé) ficam na Garet Book.
+   Menu, botão, legenda da capa, números, pilares, frase em destaque, subtítulos,
+   cômodos e contador continuam na Garet Heavy. */
+.menu a,
+.btn-visita,
+.hero-sub,
+.numeros span,
+.pilares li,
+.frase,
+.subtitulo,
+.comodos button,
+.casa-contador,
+.media.vazio::after {
+  font-weight: 800;
 }
