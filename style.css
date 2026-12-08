@@ -1436,3 +1436,44 @@ body {
 .media.vazio::after {
   font-weight: 800;
 }
+
+/* Artistas: retratos lado a lado e centralizados, com o nome embaixo */
+.artistas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.artista {
+  flex: 0 1 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.artista .media img {
+  object-position: center 30%;
+}
+
+.artista figcaption {
+  font-family: 'Perandory';
+  font-size: 30px;
+  color: var(--branco);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .artistas {
+    gap: 12px;
+  }
+
+  .artista {
+    flex: 1 1 0;
+    gap: 10px;
+  }
+
+  .artista figcaption {
+    font-size: 22px;
+  }
+}
