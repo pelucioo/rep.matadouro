@@ -455,6 +455,20 @@ img {
   border-radius: 0;
 }
 
+/* Fotos verticais no carrossel: aparecem inteiras sobre um fundo desfocado da própria foto */
+.slide.vertical::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: var(--foto) center / cover;
+  filter: blur(30px) brightness(0.6);
+}
+
+.slide.vertical img {
+  position: relative;
+  object-fit: contain;
+}
+
 .red .media.vazio {
   background:
     repeating-linear-gradient(135deg, rgba(0,0,0,0.08) 0 12px, transparent 12px 24px),
