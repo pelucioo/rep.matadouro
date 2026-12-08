@@ -614,25 +614,32 @@ img {
   opacity: 0.6;
 }
 
+/* Setas e indicadores no mesmo desenho dos outros carrosséis:
+   setas redondas da Casa e bolinhas que viram traço do carrossel do topo */
 .dep-seta {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: transparent;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--preto);
+  background: var(--branco);
   color: var(--preto);
-  font: 34px/1 Georgia, serif;
-  opacity: 0.5;
   cursor: pointer;
-  transition: opacity .2s, color .2s;
+  z-index: 2;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.dep-seta:hover,
-.dep-seta:focus-visible {
-  opacity: 1;
-  color: var(--vermelho);
+.dep-seta:hover {
+  background: var(--preto);
+  color: var(--branco);
+}
+
+.dep-seta:active {
+  transform: translateY(-50%) scale(0.94);
 }
 
 .dep-seta.anterior { left: 16px; }
@@ -640,50 +647,42 @@ img {
 
 .dep-dots {
   position: absolute;
-  bottom: 22px;
+  bottom: 26px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
+  gap: 10px;
 }
 
 .dep-dot {
-  width: 24px;
-  height: 24px;
-  border: 0;
-  background: transparent;
-  display: grid;
-  place-items: center;
+  width: 10px;
+  height: 10px;
+  border-radius: 5px;
+  border: none;
+  background: rgba(0,0,0,0.25);
   cursor: pointer;
+  transition: background 0.2s, width 0.2s;
 }
 
-.dep-dot::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c4c4c4;
-  transition: background .2s, transform .2s;
-}
-
-.dep-dot[aria-current="true"]::after {
-  background: var(--vermelho);
-  transform: scale(1.25);
+.dep-dot[aria-current="true"] {
+  background: var(--preto);
+  width: 28px;
 }
 
 @media (max-width: 760px) {
   .dep-slide {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 32px 44px 60px;
+    padding: 32px 24px 60px;
     align-items: start;
   }
   .dep-slide .media {
     width: 160px;
     justify-self: center;
   }
-  .dep-seta { top: 112px; }
-  .dep-seta.anterior { left: 4px; }
-  .dep-seta.proxima { right: 4px; }
+  .dep-seta { top: 112px; width: 44px; height: 44px; }
+  .dep-seta.anterior { left: 12px; }
+  .dep-seta.proxima { right: 12px; }
   .depoimentos { margin-top: 60px; }
 }
 
