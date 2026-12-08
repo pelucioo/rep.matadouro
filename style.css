@@ -1263,6 +1263,25 @@ body {
     overflow: hidden;
   }
 
+  /* Título da capa menor no celular (pedido do usuário); 72px continua no computador */
+  .hero-titulo {
+    font-size: min(54px, 14.5vw);
+  }
+
+  .hero-sub {
+    margin-top: 12px;
+  }
+
+  /* Tela do celular já é vertical: as fotos verticais ocupam a capa inteira, sem faixas desfocadas */
+  .hero-slide.vertical::before {
+    display: none;
+  }
+
+  .hero-slide.vertical img {
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
   /* Capa ocupa a tela inteira abaixo do cabeçalho */
   .hero {
     /* a História sobe 40px por cima (cantos arredondados), então soma 40px para a capa ocupar a tela toda */
@@ -1363,8 +1382,7 @@ body {
 
   /* Só aqui (até 360px) os títulos grandes encolhem junto com a tela para não cortar;
      de 361px para cima continuam com 72px */
-  .titulo,
-  .hero-titulo {
+  .titulo {
     font-size: min(72px, 19.5vw);
   }
 }
