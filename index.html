@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 
@@ -98,6 +98,10 @@
         <img src="img/casa8.jpg" alt="Banheiro com bancada e box">
         <img src="img/casa9.jpg" alt="Quintal">
         <div class="casa-dots"></div>
+      </div>
+
+      <div class="casa-controles">
+        <p class="casa-contador" aria-live="polite"><strong>1</strong> / 9</p>
       </div>
 
 
@@ -379,6 +383,7 @@ function passarComCliqueOuArraste(area, passar) {
   const fotos = [...galeria.querySelectorAll("img")];
   const botoes = [...document.querySelectorAll(".comodos button")];
   const dots = galeria.querySelector(".casa-dots");
+  const contador = document.querySelector(".casa-contador strong");
   let atual = 0;
 
   fotos.forEach((f, i) => {
@@ -397,6 +402,7 @@ function passarComCliqueOuArraste(area, passar) {
     fotos[atual].classList.add("ativo");
     botoes[atual].setAttribute("aria-current", "true");
     dots.querySelectorAll("button").forEach((d, k) => d.classList.toggle("ativo", k === atual));
+    contador.textContent = atual + 1;
   }
 
   botoes.forEach(b => b.addEventListener("click", () => mostrar(Number(b.dataset.foto))));
