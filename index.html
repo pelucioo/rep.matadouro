@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
 </head>
 <body>
 
@@ -151,7 +151,7 @@
         </article>
 
         <article class="evento destaque evento-abre">
-          <div class="media"><img src="img/artista-d-silvestre.jpg" alt="D. Silvestre tocando no Mata as Aulas" loading="lazy"></div>
+          <div class="media"><img src="img/mata-aulas/d-silvestre/03-p.jpg" alt="Público embaixo do letreiro da Brick no Mata as Aulas" loading="lazy"></div>
           <h3>Mata as Aulas</h3>
           <p>Na volta às aulas, a festa vai para a casa de show Brick. Em três edições, já reuniu mais de 2 mil pessoas.</p>
           <button type="button" class="evento-mais" data-abre="mata-aulas" aria-haspopup="dialog">ver edições <span aria-hidden="true">→</span></button>
@@ -578,9 +578,9 @@ function passarComCliqueOuArraste(area, passar) {
     <div class="mv-publico" aria-label="Público por edição">
       <p class="mv-rotulo">público por edição</p>
       <ul class="mv-barras">
-        <li style="--v:601"><span class="mv-ano">2025</span><span class="mv-barra"></span><span class="mv-valor">601</span></li>
-        <li style="--v:510"><span class="mv-ano">2024</span><span class="mv-barra"></span><span class="mv-valor">510</span></li>
-        <li style="--v:492"><span class="mv-ano">2023</span><span class="mv-barra"></span><span class="mv-valor">492</span></li>
+        <li data-aba="mv-tab-2025" style="--v:601"><span class="mv-ano">2025</span><span class="mv-barra"></span><span class="mv-valor">601</span></li>
+        <li data-aba="mv-tab-2024" style="--v:510"><span class="mv-ano">2024</span><span class="mv-barra"></span><span class="mv-valor">510</span></li>
+        <li data-aba="mv-tab-2023" style="--v:492"><span class="mv-ano">2023</span><span class="mv-barra"></span><span class="mv-valor">492</span></li>
       </ul>
     </div>
 
@@ -733,11 +733,89 @@ function passarComCliqueOuArraste(area, passar) {
   </div>
 </dialog>
 
+<!-- ================= MATA AS AULAS: EDIÇÕES ================= -->
+<dialog id="mata-aulas" class="mv" aria-labelledby="ma-titulo">
+  <div class="mv-caixa">
+    <header class="mv-topo">
+      <h2 id="ma-titulo" class="mv-titulo">Mata as Aulas</h2>
+      <button type="button" class="mv-fechar" aria-label="Fechar">×</button>
+    </header>
+
+    <p class="mv-intro">Nossa festa noturna de volta às aulas, na casa de show Brick. Em três edições, 2.026 pessoas.</p>
+
+    <div class="mv-publico" aria-label="Público por edição">
+      <p class="mv-rotulo">público por edição</p>
+      <ul class="mv-barras mv-barras-largas" style="--max:874">
+        <li data-aba="ma-tab-carai" style="--v:874"><span class="mv-ano">2024 · DJ Carai</span><span class="mv-barra"></span><span class="mv-valor">874</span></li>
+        <li data-aba="ma-tab-caio" style="--v:528"><span class="mv-ano">2025 · Caio Prince</span><span class="mv-barra"></span><span class="mv-valor">528</span></li>
+        <li data-aba="ma-tab-silvestre" style="--v:624"><span class="mv-ano">2025 · D. Silvestre</span><span class="mv-barra"></span><span class="mv-valor">624</span></li>
+      </ul>
+    </div>
+
+    <div class="mv-anos" role="tablist" aria-label="Edições">
+      <button type="button" role="tab" id="ma-tab-carai" aria-controls="ma-carai" aria-selected="false">DJ Carai</button>
+      <button type="button" role="tab" id="ma-tab-caio" aria-controls="ma-caio" aria-selected="false">Caio Prince</button>
+      <button type="button" role="tab" id="ma-tab-silvestre" aria-controls="ma-silvestre" aria-selected="true">D. Silvestre</button>
+    </div>
+
+    <section class="mv-edicao" id="ma-carai" role="tabpanel" aria-labelledby="ma-tab-carai" hidden>
+      <p class="mv-num"><strong>874</strong> pessoas</p>
+      <p class="mv-tema">2024 · DJ Carai na Brick</p>
+      <p class="mv-breve">Fotos desta edição em breve.</p>
+    </section>
+
+    <section class="mv-edicao" id="ma-caio" role="tabpanel" aria-labelledby="ma-tab-caio" hidden>
+      <p class="mv-num"><strong>528</strong> pessoas</p>
+      <p class="mv-tema">2025 · Caio Prince na Brick</p>
+      <ul class="mv-galeria">
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/01.jpg"><img src="img/mata-aulas/caio-prince/01-p.jpg" alt="Pista cheia com luzes amarelas na Brick" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/02.jpg"><img src="img/mata-aulas/caio-prince/02-p.jpg" alt="Público e lasers azuis na pista" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/03.jpg"><img src="img/mata-aulas/caio-prince/03-p.jpg" alt="Pista vista da cabine, em preto e branco" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/04.jpg"><img src="img/mata-aulas/caio-prince/04-p.jpg" alt="Amigos com cartaz feito à mão" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/05.jpg"><img src="img/mata-aulas/caio-prince/05-p.jpg" alt="Grupo grande com chapéus amarelos" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/06.jpg"><img src="img/mata-aulas/caio-prince/06-p.jpg" alt="Amigas tirando foto juntas na pista" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/07.jpg"><img src="img/mata-aulas/caio-prince/07-p.jpg" alt="Grupo de amigos sorrindo na pista" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/08.jpg"><img src="img/mata-aulas/caio-prince/08-p.jpg" alt="DJ de braços para cima na cabine" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/09.jpg"><img src="img/mata-aulas/caio-prince/09-p.jpg" alt="DJ tocando na frente da bandeira da Matadouro" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/10.jpg"><img src="img/mata-aulas/caio-prince/10-p.jpg" alt="Convidada na luz azul da pista" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/11.jpg"><img src="img/mata-aulas/caio-prince/11-p.jpg" alt="DJ sorrindo na cabine" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/12.jpg"><img src="img/mata-aulas/caio-prince/12-p.jpg" alt="DJ de boné na luz vermelha" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/caio-prince/13.jpg"><img src="img/mata-aulas/caio-prince/13-p.jpg" alt="Amigos reunidos na pista" loading="lazy"></button></li>
+      </ul>
+    </section>
+
+    <section class="mv-edicao" id="ma-silvestre" role="tabpanel" aria-labelledby="ma-tab-silvestre">
+      <p class="mv-num"><strong>624</strong> pessoas</p>
+      <p class="mv-tema">2025 · D. Silvestre na Brick</p>
+      <ul class="mv-galeria">
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/01.jpg"><img src="img/mata-aulas/d-silvestre/01-p.jpg" alt="Letreiro em neon da Brick" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/02.jpg"><img src="img/mata-aulas/d-silvestre/02-p.jpg" alt="Pista cheia vista de cima" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/03.jpg"><img src="img/mata-aulas/d-silvestre/03-p.jpg" alt="Público embaixo do letreiro da Brick" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/04.jpg"><img src="img/mata-aulas/d-silvestre/04-p.jpg" alt="Grupo grande reunido na pista" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/05.jpg"><img src="img/mata-aulas/d-silvestre/05-p.jpg" alt="Amigos na frente do letreiro da Brick" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/06.jpg"><img src="img/mata-aulas/d-silvestre/06-p.jpg" alt="Grupo de amigos sorrindo" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/07.jpg"><img src="img/mata-aulas/d-silvestre/07-p.jpg" alt="Dupla de DJs na cabine" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/08.jpg"><img src="img/mata-aulas/d-silvestre/08-p.jpg" alt="DJs tocando na frente da bandeira da Matadouro" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/09.jpg"><img src="img/mata-aulas/d-silvestre/09-p.jpg" alt="Palco com a bandeira e o público" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/10.jpg"><img src="img/mata-aulas/d-silvestre/10-p.jpg" alt="Público de mãos para cima" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/11.jpg"><img src="img/mata-aulas/d-silvestre/11-p.jpg" alt="DJ com camisa amarela na luz verde" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/12.jpg"><img src="img/mata-aulas/d-silvestre/12-p.jpg" alt="DJ de boné na cabine" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mata-aulas/d-silvestre/13.jpg"><img src="img/mata-aulas/d-silvestre/13-p.jpg" alt="Amigas tirando foto na pista" loading="lazy"></button></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="mv-zoom" hidden>
+    <button type="button" class="mv-fechar mv-zoom-fechar" aria-label="Fechar foto">×</button>
+    <p class="mv-zoom-conta" aria-live="polite"></p>
+  </div>
+</dialog>
+
 <script>
-// Painel da Mataverso: abre pelo cartão em Eventos, troca de edição por abas e amplia as fotos
-(() => {
-  const dlg = document.getElementById("mataverso");
-  const abrir = document.querySelector('[data-abre="mataverso"]');
+// Painéis da Mataverso e do Mata as Aulas: abrem pelo cartão em Eventos, trocam de edição por abas e ampliam as fotos
+["mataverso", "mata-aulas"].forEach(id => {
+  const dlg = document.getElementById(id);
+  const abrir = document.querySelector('[data-abre="' + id + '"]');
   if (!dlg || !abrir || !dlg.showModal) return;
   const cartao = abrir.closest(".evento");
 
@@ -759,7 +837,7 @@ function passarComCliqueOuArraste(area, passar) {
       a.tabIndex = sel ? 0 : -1;
       document.getElementById(a.getAttribute("aria-controls")).hidden = !sel;
     });
-    barras.forEach(b => b.classList.toggle("ativo", b.querySelector(".mv-ano").textContent === aba.textContent));
+    barras.forEach(b => b.classList.toggle("ativo", b.dataset.aba === aba.id));
   };
   abas.forEach((a, i) => {
     a.addEventListener("click", () => escolhe(a));
@@ -812,45 +890,7 @@ function passarComCliqueOuArraste(area, passar) {
   });
   // Esc fecha primeiro a foto, depois o painel
   dlg.addEventListener("cancel", e => { if (!zoom.hidden) { e.preventDefault(); fechaZoom(); } });
-})();
-</script>
-
-<!-- ================= MATA AS AULAS: EDIÇÕES ================= -->
-<dialog id="mata-aulas" class="mv" aria-labelledby="ma-titulo">
-  <div class="mv-caixa">
-    <header class="mv-topo">
-      <h2 id="ma-titulo" class="mv-titulo">Mata as Aulas</h2>
-      <button type="button" class="mv-fechar" aria-label="Fechar">×</button>
-    </header>
-
-    <p class="mv-intro">Nossa festa noturna de volta às aulas, na casa de show Brick.</p>
-
-    <div class="mv-publico" aria-label="Público por edição">
-      <p class="mv-rotulo">público por edição</p>
-      <ul class="mv-barras mv-barras-largas" style="--max:874">
-        <li class="ativo" style="--v:874"><span class="mv-ano">2024 · DJ Carai</span><span class="mv-barra"></span><span class="mv-valor">874</span></li>
-        <li class="ativo" style="--v:528"><span class="mv-ano">2025 · Caio Prince</span><span class="mv-barra"></span><span class="mv-valor">528</span></li>
-        <li class="ativo" style="--v:624"><span class="mv-ano">2025 · D. Silvestre</span><span class="mv-barra"></span><span class="mv-valor">624</span></li>
-      </ul>
-    </div>
-
-    <p class="mv-num mv-total"><strong>2.026</strong> pessoas nas três edições</p>
-  </div>
-</dialog>
-
-<script>
-// Painel do Mata as Aulas: só abre e fecha, pelo cartão em Eventos
-(() => {
-  const dlg = document.getElementById("mata-aulas");
-  const abrir = document.querySelector('[data-abre="mata-aulas"]');
-  if (!dlg || !abrir || !dlg.showModal) return;
-  const abre = () => { dlg.showModal(); document.documentElement.classList.add("mv-aberto"); };
-  abrir.addEventListener("click", abre);
-  abrir.closest(".evento").addEventListener("click", e => { if (!e.target.closest("button, a")) abre(); });
-  dlg.addEventListener("close", () => document.documentElement.classList.remove("mv-aberto"));
-  dlg.querySelector(".mv-fechar").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-})();
+});
 </script>
 
 <script src="secoes.js?v=5"></script>

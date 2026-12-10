@@ -1654,6 +1654,7 @@ html.mv-aberto { overflow: hidden; }
 /* Abas das edições */
 .mv-anos {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 36px 0 28px;
   padding-bottom: 20px;
@@ -1923,11 +1924,6 @@ html.mv-aberto { overflow: hidden; }
   grid-template-columns: 170px minmax(0, 1fr) 44px;
 }
 
-.mv-total {
-  margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, .15);
-}
 
 @media (max-width: 760px) {
   .mv-barras-largas li {
