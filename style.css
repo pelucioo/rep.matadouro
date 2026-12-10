@@ -406,7 +406,7 @@ img {
 
 .eventos-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 30px;
   margin-bottom: 90px;
 }
@@ -1641,7 +1641,7 @@ html.mv-aberto { overflow: hidden; }
 
 .mv-barra {
   height: 10px;
-  width: calc(var(--v) / 601 * 100%);
+  width: calc(var(--v) / var(--max, 601) * 100%);
   border-radius: 5px;
   background: rgba(255, 255, 255, .22);
   transition: background .3s;
@@ -1908,4 +1908,37 @@ html.mv-aberto { overflow: hidden; }
 @media (max-width: 760px) {
   .mv-logo-alto { width: 180px; }
   .mv-info-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mata as Aulas: painel enxuto, rótulos com o nome da atração */
+.mv-intro {
+  margin-top: 20px;
+  max-width: 560px;
+  font-family: 'Garet';
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.mv-barras-largas li {
+  grid-template-columns: 170px minmax(0, 1fr) 44px;
+}
+
+.mv-total {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+@media (max-width: 760px) {
+  .mv-barras-largas li {
+    grid-template-columns: 1fr 44px;
+    row-gap: 6px;
+  }
+  .mv-barras-largas .mv-barra { grid-column: 1 / -1; grid-row: 2; }
+  .mv-barras-largas .mv-valor { grid-row: 1; grid-column: 2; }
+}
+
+/* Quatro eventos: duas colunas entre o celular e o computador largo */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .eventos-grid { grid-template-columns: repeat(2, 1fr); }
 }

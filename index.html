@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=35">
+  <link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 
@@ -148,6 +148,13 @@
           <h3>Mataverso</h3>
           <p>Além das confraternizações internas, todo ano organizamos festas noturnas, com destaque absoluto para a nossa tradicional Mataverso.</p>
           <button type="button" class="evento-mais" data-abre="mataverso" aria-haspopup="dialog">ver edições <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="evento destaque evento-abre">
+          <div class="media"><img src="img/artista-d-silvestre.jpg" alt="D. Silvestre tocando no Mata as Aulas" loading="lazy"></div>
+          <h3>Mata as Aulas</h3>
+          <p>Na volta às aulas, a festa vai para a casa de show Brick. Em três edições, já reuniu mais de 2 mil pessoas.</p>
+          <button type="button" class="evento-mais" data-abre="mata-aulas" aria-haspopup="dialog">ver edições <span aria-hidden="true">→</span></button>
         </article>
       </div>
 
@@ -805,6 +812,44 @@ function passarComCliqueOuArraste(area, passar) {
   });
   // Esc fecha primeiro a foto, depois o painel
   dlg.addEventListener("cancel", e => { if (!zoom.hidden) { e.preventDefault(); fechaZoom(); } });
+})();
+</script>
+
+<!-- ================= MATA AS AULAS: EDIÇÕES ================= -->
+<dialog id="mata-aulas" class="mv" aria-labelledby="ma-titulo">
+  <div class="mv-caixa">
+    <header class="mv-topo">
+      <h2 id="ma-titulo" class="mv-titulo">Mata as Aulas</h2>
+      <button type="button" class="mv-fechar" aria-label="Fechar">×</button>
+    </header>
+
+    <p class="mv-intro">Nossa festa noturna de volta às aulas, na casa de show Brick.</p>
+
+    <div class="mv-publico" aria-label="Público por edição">
+      <p class="mv-rotulo">público por edição</p>
+      <ul class="mv-barras mv-barras-largas" style="--max:874">
+        <li class="ativo" style="--v:874"><span class="mv-ano">2024 · DJ Carai</span><span class="mv-barra"></span><span class="mv-valor">874</span></li>
+        <li class="ativo" style="--v:528"><span class="mv-ano">2025 · Caio Prince</span><span class="mv-barra"></span><span class="mv-valor">528</span></li>
+        <li class="ativo" style="--v:624"><span class="mv-ano">2025 · D. Silvestre</span><span class="mv-barra"></span><span class="mv-valor">624</span></li>
+      </ul>
+    </div>
+
+    <p class="mv-num mv-total"><strong>2.026</strong> pessoas nas três edições</p>
+  </div>
+</dialog>
+
+<script>
+// Painel do Mata as Aulas: só abre e fecha, pelo cartão em Eventos
+(() => {
+  const dlg = document.getElementById("mata-aulas");
+  const abrir = document.querySelector('[data-abre="mata-aulas"]');
+  if (!dlg || !abrir || !dlg.showModal) return;
+  const abre = () => { dlg.showModal(); document.documentElement.classList.add("mv-aberto"); };
+  abrir.addEventListener("click", abre);
+  abrir.closest(".evento").addEventListener("click", e => { if (!e.target.closest("button, a")) abre(); });
+  dlg.addEventListener("close", () => document.documentElement.classList.remove("mv-aberto"));
+  dlg.querySelector(".mv-fechar").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 })();
 </script>
 
