@@ -615,7 +615,6 @@ function passarComCliqueOuArraste(area, passar) {
   </div>
 
   <div class="mv-zoom" hidden>
-    <img alt="">
     <button type="button" class="mv-fechar mv-zoom-fechar" aria-label="Fechar foto">×</button>
     <p class="mv-zoom-conta" aria-live="polite"></p>
   </div>
@@ -663,7 +662,8 @@ function passarComCliqueOuArraste(area, passar) {
 
   // foto ampliada: clique no terço esquerdo volta, no resto avança (mesmo padrão dos carrosséis)
   const zoom = dlg.querySelector(".mv-zoom");
-  const zImg = zoom.querySelector("img");
+  const zImg = document.createElement("img"); // criada aqui para não existir <img> sem src no HTML
+  zoom.prepend(zImg);
   const conta = zoom.querySelector(".mv-zoom-conta");
   let fotos = [], atual = 0, origem = null;
   const mostra = i => {
