@@ -105,7 +105,7 @@
   stage.addEventListener("touchcancel", () => { touch = null; });
 
   document.addEventListener("keydown", e => {
-    if (e.defaultPrevented || e.target.closest("input,textarea,select,[contenteditable='true']")) return;
+    if (e.defaultPrevented || document.querySelector("dialog[open]") || e.target.closest("input,textarea,select,[contenteditable='true']")) return;
     const d = ["ArrowDown", "PageDown"].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
     if (d && !canScroll(e.target, d)) { e.preventDefault(); show(current + d, true, true); }
   });

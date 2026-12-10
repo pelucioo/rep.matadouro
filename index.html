@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 
@@ -143,10 +143,11 @@
           <p>Trazemos nossos familiares para comemorar conosco e reafirmar que a Matadouro é, de fato, uma verdadeira extensão das nossas casas.</p>
         </article>
 
-        <article class="evento destaque">
-          <div class="media" data-label="img/evento3.jpg"><img src="img/evento3.jpg" alt="Festa Mataverso"></div>
+        <article class="evento destaque evento-abre">
+          <div class="media"><img src="img/mataverso/2024/08-p.jpg" alt="Público na Mataverso 2024"></div>
           <h3>Mataverso</h3>
           <p>Além das confraternizações internas, todo ano organizamos festas noturnas, com destaque absoluto para a nossa tradicional Mataverso.</p>
+          <button type="button" class="evento-mais" data-abre="mataverso" aria-haspopup="dialog">ver edições <span aria-hidden="true">→</span></button>
         </article>
       </div>
 
@@ -559,6 +560,148 @@ function passarComCliqueOuArraste(area, passar) {
 })();
 </script>
 
-<script src="secoes.js?v=4"></script>
+<!-- ================= MATAVERSO: EDIÇÕES ================= -->
+<dialog id="mataverso" class="mv" aria-labelledby="mv-titulo">
+  <div class="mv-caixa">
+    <header class="mv-topo">
+      <h2 id="mv-titulo" class="mv-titulo">Mataverso</h2>
+      <button type="button" class="mv-fechar" aria-label="Fechar">×</button>
+    </header>
+
+    <div class="mv-publico" aria-label="Público por edição">
+      <p class="mv-rotulo">público por edição</p>
+      <ul class="mv-barras">
+        <li style="--v:601"><span class="mv-ano">2025</span><span class="mv-barra"></span><span class="mv-valor">601</span></li>
+        <li style="--v:510"><span class="mv-ano">2024</span><span class="mv-barra"></span><span class="mv-valor">510</span></li>
+        <li style="--v:492"><span class="mv-ano">2023</span><span class="mv-barra"></span><span class="mv-valor">492</span></li>
+      </ul>
+    </div>
+
+    <div class="mv-anos" role="tablist" aria-label="Edições">
+      <button type="button" role="tab" id="mv-tab-2025" aria-controls="mv-2025" aria-selected="false">2025</button>
+      <button type="button" role="tab" id="mv-tab-2024" aria-controls="mv-2024" aria-selected="true">2024</button>
+      <button type="button" role="tab" id="mv-tab-2023" aria-controls="mv-2023" aria-selected="false">2023</button>
+    </div>
+
+    <section class="mv-edicao" id="mv-2025" role="tabpanel" aria-labelledby="mv-tab-2025" hidden>
+      <p class="mv-num"><strong>601</strong> pessoas</p>
+      <p class="mv-breve">Fotos desta edição em breve.</p>
+    </section>
+
+    <section class="mv-edicao" id="mv-2024" role="tabpanel" aria-labelledby="mv-tab-2024">
+      <p class="mv-num"><strong>510</strong> pessoas</p>
+      <p class="mv-tema">Back to the Mataverso III · 30.08.2024</p>
+      <ul class="mv-galeria">
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/01.jpg"><img src="img/mataverso/2024/01-p.jpg" alt="Painel Back to the Mataverso III" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/02.jpg"><img src="img/mataverso/2024/02-p.jpg" alt="Piscina e tendas montadas para a festa" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/03.jpg"><img src="img/mataverso/2024/03-p.jpg" alt="Equipe da Mataverso 2024" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/04.jpg"><img src="img/mataverso/2024/04-p.jpg" alt="Grupo de amigas no painel da festa" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/05.jpg"><img src="img/mataverso/2024/05-p.jpg" alt="Amigos no painel da festa" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/06.jpg"><img src="img/mataverso/2024/06-p.jpg" alt="Salto na piscina durante a tarde" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/07.jpg"><img src="img/mataverso/2024/07-p.jpg" alt="Pista cheia ao anoitecer" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/08.jpg"><img src="img/mataverso/2024/08-p.jpg" alt="Amigas comemorando na pista" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/09.jpg"><img src="img/mataverso/2024/09-p.jpg" alt="Amigas na pista à noite" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/10.jpg"><img src="img/mataverso/2024/10-p.jpg" alt="DJs na cabine com luz azul" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/11.jpg"><img src="img/mataverso/2024/11-p.jpg" alt="DJ na cabine com luz vermelha" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/12.jpg"><img src="img/mataverso/2024/12-p.jpg" alt="DJ comemorando na cabine" loading="lazy"></button></li>
+            <li><button type="button" class="mv-foto" data-grande="img/mataverso/2024/13.jpg"><img src="img/mataverso/2024/13-p.jpg" alt="Camiseta da Mataverso 2024 com a data 30.08.24" loading="lazy"></button></li>
+      </ul>
+    </section>
+
+    <section class="mv-edicao" id="mv-2023" role="tabpanel" aria-labelledby="mv-tab-2023" hidden>
+      <p class="mv-num"><strong>492</strong> pessoas</p>
+      <p class="mv-breve">Fotos desta edição em breve.</p>
+    </section>
+  </div>
+
+  <div class="mv-zoom" hidden>
+    <img alt="">
+    <button type="button" class="mv-fechar mv-zoom-fechar" aria-label="Fechar foto">×</button>
+    <p class="mv-zoom-conta" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<script>
+// Painel da Mataverso: abre pelo cartão em Eventos, troca de edição por abas e amplia as fotos
+(() => {
+  const dlg = document.getElementById("mataverso");
+  const abrir = document.querySelector('[data-abre="mataverso"]');
+  if (!dlg || !abrir || !dlg.showModal) return;
+  const cartao = abrir.closest(".evento");
+
+  const abre = () => { dlg.showModal(); document.documentElement.classList.add("mv-aberto"); dlg.querySelector(".mv-caixa").scrollTop = 0; };
+  abrir.addEventListener("click", abre);
+  cartao.addEventListener("click", e => { if (!e.target.closest("button, a")) abre(); });
+  dlg.addEventListener("close", () => { document.documentElement.classList.remove("mv-aberto"); fechaZoom(); });
+  dlg.querySelector(".mv-topo .mv-fechar").addEventListener("click", () => dlg.close());
+  // clicar no fundo escuro fora da caixa fecha
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  // abas das edições
+  const abas = [...dlg.querySelectorAll('[role="tab"]')];
+  const barras = [...dlg.querySelectorAll(".mv-barras li")];
+  const escolhe = aba => {
+    abas.forEach(a => {
+      const sel = a === aba;
+      a.setAttribute("aria-selected", String(sel));
+      a.tabIndex = sel ? 0 : -1;
+      document.getElementById(a.getAttribute("aria-controls")).hidden = !sel;
+    });
+    barras.forEach(b => b.classList.toggle("ativo", b.querySelector(".mv-ano").textContent === aba.textContent));
+  };
+  abas.forEach((a, i) => {
+    a.addEventListener("click", () => escolhe(a));
+    a.addEventListener("keydown", e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const prox = abas[(i + d + abas.length) % abas.length];
+      prox.focus(); escolhe(prox);
+    });
+  });
+  escolhe(abas.find(a => a.getAttribute("aria-selected") === "true"));
+
+  // foto ampliada: clique no terço esquerdo volta, no resto avança (mesmo padrão dos carrosséis)
+  const zoom = dlg.querySelector(".mv-zoom");
+  const zImg = zoom.querySelector("img");
+  const conta = zoom.querySelector(".mv-zoom-conta");
+  let fotos = [], atual = 0, origem = null;
+  const mostra = i => {
+    atual = (i + fotos.length) % fotos.length;
+    zImg.src = fotos[atual].dataset.grande;
+    zImg.alt = fotos[atual].querySelector("img").alt;
+    conta.textContent = (atual + 1) + " / " + fotos.length;
+  };
+  function fechaZoom() {
+    if (zoom.hidden) return;
+    zoom.hidden = true;
+    if (origem) origem.focus();
+  }
+  dlg.addEventListener("click", e => {
+    const f = e.target.closest(".mv-foto");
+    if (!f) return;
+    fotos = [...f.closest(".mv-galeria").querySelectorAll(".mv-foto")];
+    origem = f;
+    mostra(fotos.indexOf(f));
+    zoom.hidden = false;
+    zoom.querySelector(".mv-zoom-fechar").focus();
+  });
+  zoom.addEventListener("click", e => {
+    e.stopPropagation();
+    if (e.target.closest(".mv-zoom-fechar")) return fechaZoom();
+    const r = zoom.getBoundingClientRect();
+    mostra(atual + (e.clientX < r.left + r.width / 3 ? -1 : 1));
+  });
+  dlg.addEventListener("keydown", e => {
+    if (zoom.hidden) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); mostra(atual + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); mostra(atual - 1); }
+  });
+  // Esc fecha primeiro a foto, depois o painel
+  dlg.addEventListener("cancel", e => { if (!zoom.hidden) { e.preventDefault(); fechaZoom(); } });
+})();
+</script>
+
+<script src="secoes.js?v=5"></script>
 </body>
 </html>

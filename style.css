@@ -1499,3 +1499,314 @@ body {
     font-size: 22px;
   }
 }
+
+/* ================= MATAVERSO: EDIÇÕES ================= */
+
+/* Cartão da Mataverso em Eventos abre o painel */
+.evento-abre {
+  cursor: pointer;
+}
+
+.evento-abre .media img {
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+.evento-mais {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: 1.5px solid var(--vermelho);
+  border-radius: 999px;
+  background: none;
+  color: var(--branco);
+  font-family: 'Garet';
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .2s, transform .12s;
+}
+
+.evento-mais:active { transform: scale(.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .evento-abre:hover .media img { transform: scale(1.03); }
+  .evento-abre:hover .evento-mais,
+  .evento-mais:hover { background: var(--vermelho); }
+}
+
+html.mv-aberto { overflow: hidden; }
+
+.mv {
+  width: min(1100px, 100% - 48px);
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--raio);
+  background: var(--preto);
+  color: var(--branco);
+  overflow: hidden;
+}
+
+.mv::backdrop {
+  background: rgba(0, 0, 0, .78);
+}
+
+.mv[open] {
+  display: flex;
+  animation: mv-entra .35s cubic-bezier(.16, 1, .3, 1);
+}
+
+@keyframes mv-entra {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+}
+
+.mv-caixa {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 40px 56px 56px;
+}
+
+.mv-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mv-titulo {
+  font-family: 'Perandory';
+  font-weight: normal;
+  font-size: 56px;
+  color: var(--vermelho);
+}
+
+.mv-titulo::first-letter {
+  font-family: 'Amoresa';
+  font-size: 1.3em;
+}
+
+.mv-fechar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .1);
+  color: var(--branco);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mv-fechar:hover { background: var(--vermelho); }
+}
+
+/* Público por edição: barras na mesma escala, edição escolhida em vermelho */
+.mv-publico {
+  margin-top: 28px;
+}
+
+.mv-rotulo {
+  font-family: 'Garet';
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .6;
+  margin-bottom: 12px;
+}
+
+.mv-barras {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.mv-barras li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Garet';
+  font-size: 15px;
+}
+
+.mv-barra {
+  height: 10px;
+  width: calc(var(--v) / 601 * 100%);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, .22);
+  transition: background .3s;
+}
+
+.mv-barras li.ativo .mv-barra { background: var(--vermelho); }
+.mv-valor { text-align: right; }
+.mv-barras li:not(.ativo) { color: rgba(255, 255, 255, .6); }
+
+/* Abas das edições */
+.mv-anos {
+  display: flex;
+  gap: 10px;
+  margin: 36px 0 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+
+.mv-anos button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1.5px solid rgba(255, 255, 255, .3);
+  border-radius: 999px;
+  background: none;
+  color: var(--branco);
+  font-family: 'Garet';
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.mv-anos button[aria-selected="true"] {
+  background: var(--branco);
+  border-color: var(--branco);
+  color: var(--preto);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mv-anos button:not([aria-selected="true"]):hover { border-color: var(--branco); }
+}
+
+.mv-num {
+  font-family: 'Garet';
+  font-size: 18px;
+}
+
+.mv-num strong {
+  font-family: 'Perandory';
+  font-weight: normal;
+  font-size: 64px;
+  line-height: 1;
+  margin-right: 6px;
+}
+
+.mv-tema {
+  margin-top: 6px;
+  font-family: 'Garet';
+  font-size: 16px;
+  opacity: .7;
+}
+
+.mv-breve {
+  margin-top: 16px;
+  font-family: 'Garet';
+  font-size: 16px;
+  opacity: .6;
+}
+
+/* Galeria em colunas, respeitando foto em pé e deitada */
+.mv-galeria {
+  list-style: none;
+  margin-top: 28px;
+  columns: 3;
+  column-gap: 14px;
+}
+
+.mv-galeria li {
+  break-inside: avoid;
+  margin-bottom: 14px;
+}
+
+.mv-foto {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a1a;
+  cursor: zoom-in;
+}
+
+.mv-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mv-foto:hover img { transform: scale(1.03); }
+}
+
+/* Foto ampliada */
+.mv-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+  background: #000;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mv-zoom[hidden] { display: none; }
+
+.mv-zoom img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.mv-zoom-fechar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.mv-zoom-conta {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Garet';
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 760px) {
+  .mv {
+    width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .mv-caixa {
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 5% calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  .mv-titulo { font-size: 44px; }
+  .mv-galeria { columns: 2; column-gap: 10px; }
+  .mv-galeria li { margin-bottom: 10px; }
+  .mv-zoom { padding: 56px 0; }
+  .mv-zoom img { border-radius: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv[open] { animation: none; }
+}
