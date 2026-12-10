@@ -1512,8 +1512,8 @@ body {
   }
 
   .artista-evento {
-    font-size: 10px;
-    letter-spacing: .5px;
+    font-size: 11px;
+    letter-spacing: 0;
   }
 }
 
