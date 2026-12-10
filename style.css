@@ -1885,3 +1885,27 @@ html.mv-aberto { overflow: hidden; }
 .mv-galeria li.largo {
   column-span: all;
 }
+
+/* Mataverso 2025: logo em pé, destaque do chopp de vinho e ficha em 3 colunas */
+.mv-logo-alto {
+  width: min(220px, 36%);
+}
+
+.mv-marco {
+  margin-top: 16px;
+  max-width: 460px;
+  padding-left: 14px;
+  border-left: 2px solid var(--vermelho);
+  font-family: 'Garet';
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.mv-info-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .mv-logo-alto { width: 180px; }
+  .mv-info-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
