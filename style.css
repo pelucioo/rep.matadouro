@@ -1938,3 +1938,13 @@ html.mv-aberto { overflow: hidden; }
 @media (max-width: 1180px) and (min-width: 901px) {
   .eventos-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* link para o álbum completo de cada edição */
+.mv-album {
+  display: inline-block;
+  margin-top: 24px;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mv-album:hover { background: var(--vermelho); }
+}
