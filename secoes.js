@@ -46,10 +46,19 @@
     const old = panels[current], incoming = panels[index], direction = index > current ? 1 : -1;
     const hadFocus = old.contains(document.activeElement);
     old.inert = true; incoming.hidden = false; incoming.inert = true; incoming.scrollTop = 0; incoming.style.zIndex = "2";
-    const options = { duration: reduced.matches ? 0 : 520, easing: "cubic-bezier(.25,.1,.25,1)", fill: "both" };
+    // Mesma troca de antes (a seção atual sobe e sai, a próxima sobe e entra), somada ao estilo
+    // das páginas da Apple: a que sai recua e escurece; o conteúdo da que entra aparece em sequência (revela.js)
+    const ms = reduced.matches ? 0 : 1;
+    const options = { duration: 650 * ms, easing: "cubic-bezier(.25,.1,.25,1)", fill: "both" };
     const animations = [
-      old.animate([{ transform: "translateY(0)", opacity: 1 }, { transform: `translateY(${-direction * 100}%)`, opacity: .15 }], options),
-      incoming.animate([{ transform: `translateY(${direction * 100}%)`, opacity: .15 }, { transform: "translateY(0)", opacity: 1 }], options)
+      old.animate([
+        { transform: "translateY(0) scale(1)", opacity: 1, filter: "brightness(1)" },
+        { transform: `translateY(${-direction * 100}%) scale(.9)`, opacity: .15, filter: "brightness(.4)" }
+      ], options),
+      incoming.animate([
+        { transform: `translateY(${direction * 100}%)`, opacity: .15 },
+        { transform: "translateY(0)", opacity: 1 }
+      ], options)
     ];
     await Promise.all(animations.map(a => a.finished.catch(() => {})));
     old.hidden = true; animations.forEach(a => a.cancel());
