@@ -1810,3 +1810,78 @@ html.mv-aberto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .mv[open] { animation: none; }
 }
+
+/* Mataverso: cabeçalho da edição com a logo do tema e ficha do evento */
+.mv-cabeca {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.mv-logo {
+  width: min(380px, 48%);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.mv-info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 36px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+  border-bottom: 1px solid rgba(255, 255, 255, .15);
+}
+
+.mv-info-bloco h3,
+.mv-patro span {
+  font-family: 'Garet';
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--vermelho);
+}
+
+.mv-info-bloco ul {
+  list-style: none;
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  font-family: 'Garet';
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, .85);
+}
+
+.mv-patro {
+  margin-top: 20px;
+  font-family: 'Garet';
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .85);
+}
+
+.mv-patro span {
+  margin-right: 10px;
+}
+
+@media (max-width: 760px) {
+  .mv-cabeca {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .mv-logo { width: 100%; max-width: 340px; }
+  .mv-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+  .mv-patro span { display: block; margin: 0 0 6px; }
+}
+
+/* A capa do evento ocupa a largura toda, acima das fotos */
+.mv-galeria li.largo {
+  column-span: all;
+}
