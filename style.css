@@ -1485,6 +1485,18 @@ body {
   text-align: center;
 }
 
+/* evento em que o artista tocou, embaixo do nome */
+.artista-evento {
+  display: block;
+  margin-top: 6px;
+  font-family: 'Garet';
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .6);
+}
+
 @media (max-width: 760px) {
   .artistas {
     gap: 12px;
@@ -1497,6 +1509,11 @@ body {
 
   .artista figcaption {
     font-size: 22px;
+  }
+
+  .artista-evento {
+    font-size: 10px;
+    letter-spacing: .5px;
   }
 }
 
