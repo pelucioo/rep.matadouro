@@ -1923,6 +1923,10 @@ html.mv-aberto { overflow: hidden; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* só as atrações: uma linha corrida de nomes */
+.mv-info-1 { grid-template-columns: 1fr; }
+.mv-info-1 ul { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+
 @media (max-width: 760px) {
   .mv-logo-alto { width: 180px; }
   .mv-info-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
