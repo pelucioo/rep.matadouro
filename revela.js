@@ -4,7 +4,7 @@
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const alvos = [
     ".hero-content > *", ".titulo", ".subtitulo", ".numeros > li", ".texto-formatado > p", ".pilares > li",
-    ".casa-galeria", ".casa-controles", ".eventos-grid > *", ".escola-titulo", ".frase", ".artistas > *",
+    ".casa-galeria", ".casa-controles", ".casa-itens > li", ".casa-convite", ".eventos-grid > *", ".escola-titulo", ".frase", ".artistas > *",
     ".empresas-intro", ".marquee", ".depoimentos"
   ].map(s => "[data-slide] " + s).join(",");
   const els = [...document.querySelectorAll(alvos)];

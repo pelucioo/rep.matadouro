@@ -1043,6 +1043,96 @@ body.presentation {
   }
 }
 
+/* Informações da casa, abaixo das fotos */
+.presentation #casa .casa-layout { flex-shrink: 0; }
+
+.casa-info {
+  padding: 90px 5vw 100px;
+}
+
+.casa-info .subtitulo { color: var(--branco); }
+
+.casa-itens {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1100px;
+  margin: 0 auto;
+  border-top: 2px solid var(--preto);
+}
+
+.casa-itens li {
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 2px solid var(--preto);
+}
+
+.casa-itens li:not(:nth-child(4n + 1)) { border-left: 2px solid var(--preto); }
+
+.casa-itens strong {
+  font-family: 'Perandory';
+  font-size: 36px;
+  font-weight: normal;
+  color: var(--branco);
+}
+
+.casa-itens span {
+  font-family: 'Garet';
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--preto);
+}
+
+.casa-convite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 28px;
+  margin-top: 64px;
+}
+
+.casa-convite p {
+  font-family: 'Garet';
+  font-size: 22.7px;
+  letter-spacing: -0.88px;
+  color: var(--branco);
+}
+
+.casa-insta {
+  font-family: 'Garet';
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--branco);
+  background: var(--preto);
+  padding: 12px 28px;
+  border-radius: 25px;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform .15s ease;
+}
+
+.casa-insta:active { transform: scale(.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .casa-insta:hover { background: var(--branco); color: var(--preto); }
+}
+
+@media (max-width: 900px) {
+  .casa-info { padding: 70px 5% 80px; }
+  .casa-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .casa-itens li:not(:nth-child(4n + 1)) { border-left: 0; }
+  .casa-itens li:nth-child(2n) { border-left: 2px solid var(--preto); }
+  .casa-itens li { padding: 22px 14px; }
+  .casa-itens strong { font-size: 28px; }
+  .casa-itens span { font-size: 11px; letter-spacing: 1px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .casa-galeria img,
   .comodos button::before {
