@@ -1087,6 +1087,64 @@ body.presentation {
   color: var(--preto);
 }
 
+/* Caixinha e comodidades */
+.caixinha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  max-width: 1100px;
+  margin: 72px auto 0;
+}
+
+.caixinha h4 {
+  font-family: 'Perandory';
+  font-size: 36px;
+  font-weight: normal;
+  color: var(--branco);
+  margin-bottom: 14px;
+}
+
+.caixinha p,
+.caixinha li {
+  font-family: 'Garet';
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--branco);
+}
+
+.caixinha ul {
+  list-style: none;
+  margin-top: 16px;
+  border-top: 2px solid var(--preto);
+}
+
+.caixinha li {
+  padding: 10px 0;
+  border-bottom: 2px solid var(--preto);
+}
+
+.caixinha-valor {
+  grid-column: 1 / -1;
+  margin-top: 48px;
+  text-align: center;
+}
+
+.caixinha .caixinha-valor { font-size: 22.7px; letter-spacing: -0.88px; }
+
+.caixinha-valor strong {
+  font-family: 'Perandory';
+  font-size: 48px;
+  font-weight: normal;
+  color: var(--preto);
+  margin: 0 6px;
+}
+
+@media (max-width: 900px) {
+  .caixinha { grid-template-columns: 1fr; gap: 48px; margin-top: 56px; }
+  .caixinha p, .caixinha li { font-size: 16px; }
+  .caixinha-valor { margin-top: 0; }
+}
+
 .casa-convite {
   display: flex;
   flex-wrap: wrap;
