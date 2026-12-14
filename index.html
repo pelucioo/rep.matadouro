@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <title>República Matadouro</title>
+  <meta name="description" content="República Matadouro: república estudantil mais antiga em atividade em São Carlos, desde 1991. Casa para estudantes da USP e da UFSCar, eventos e história.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="República Matadouro">
+  <meta property="og:description" content="Desde 1991, a república estudantil mais antiga em atividade em São Carlos.">
+  <meta property="og:image" content="https://pelucioo.github.io/rep.matadouro/img/capa-2.jpg">
+  <meta property="og:url" content="https://pelucioo.github.io/rep.matadouro/">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
+<a class="pular" href="#historia">Pular para o conteúdo</a>
 
 <header class="navbar">
   <div class="container nav-inner">
@@ -390,6 +398,10 @@ function passarComCliqueOuArraste(area, passar) {
   });
 
   document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : reiniciar());
+  // Com o foco do teclado no carrossel, as fotos param de trocar sozinhas
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("focusin", () => clearInterval(timer));
+  hero.addEventListener("focusout", e => { if (!hero.contains(e.relatedTarget)) reiniciar(); });
   mostrar(0);
   reiniciar();
 })();
