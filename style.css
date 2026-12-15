@@ -465,6 +465,39 @@ img {
   text-align: center;
 }
 
+/* As quatro áreas que as festas ensinam */
+.escola-areas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin-bottom: 48px;
+}
+
+.escola-areas h4 {
+  font-family: 'Garet';
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--vermelho);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--vermelho);
+}
+
+.escola-areas p {
+  font-family: 'Garet';
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--branco);
+}
+
+@media (max-width: 900px) {
+  .escola-areas { grid-template-columns: 1fr; gap: 28px; }
+  .escola-areas p { font-size: 16px; }
+}
+
 /* ================= SUBTÍTULOS ================= */
 
 .subtitulo {
