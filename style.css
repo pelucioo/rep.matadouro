@@ -1379,9 +1379,13 @@ body.presentation {
   outline-offset: -6px;
 }
 
+/* Sem barra de rolagem visível nos painéis: ela roubava espaço da borda direita (a foto da Casa não encostava) */
 .presentation .slide-panel {
-  scrollbar-width: thin;
-  scrollbar-color: var(--vermelho) transparent;
+  scrollbar-width: none;
+}
+
+.presentation .slide-panel::-webkit-scrollbar {
+  display: none;
 }
 
 /* ================= LOGO ================= */
