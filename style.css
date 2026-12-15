@@ -1153,6 +1153,120 @@ body.presentation {
   color: var(--preto);
 }
 
+/* ================= LOCALIZAÇÃO (mapa na Casa) ================= */
+.casa-local { margin-top: 64px; }
+.casa-local .subtitulo { margin-top: 0; }
+
+.local-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.local-mapa {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  min-height: 460px;
+  border: 2px solid var(--preto);
+  border-radius: var(--raio);
+  overflow: hidden;
+  background: var(--cinza-claro);
+}
+
+.local-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.local-endereco {
+  font-family: 'Garet';
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--branco);
+}
+
+.local-lugares { list-style: none; border-top: 2px solid var(--preto); }
+.local-lugares li { border-bottom: 2px solid var(--preto); }
+
+.local-lugares button {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: 'Garet';
+  font-size: 18px;
+  color: var(--branco);
+  touch-action: manipulation;
+}
+
+.local-lugares button span {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--preto);
+}
+
+.local-lugares button[aria-pressed="true"] { padding-left: 14px; box-shadow: inset 4px 0 0 var(--preto); }
+.local-lugares button:focus-visible { outline: 2px solid var(--branco); outline-offset: 2px; }
+.local-rota { align-self: flex-start; }
+
+/* Pinos do mapa */
+.pino { background: none; border: 0; }
+.pino-ponto {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  border: 2px solid var(--preto);
+}
+.pino-nome {
+  position: absolute;
+  left: 20px;
+  top: -4px;
+  white-space: nowrap;
+  font-family: 'Garet';
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--preto);
+  background: var(--branco);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.pino-esq .pino-nome { left: auto; right: 20px; }
+.pino-baixo .pino-nome { left: -4px; top: 18px; }
+.pino-cima .pino-nome { left: -4px; top: -26px; }
+.pino-baixo-esq .pino-nome { left: auto; right: -4px; top: 18px; }
+.local-mapa .leaflet-tile-pane { filter: grayscale(1) contrast(1.05); }
+.pino-casa img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: var(--preto);
+  border: 3px solid var(--vermelho);
+  padding: 6px;
+}
+.local-mapa .leaflet-popup-content { font-family: 'Garet'; font-size: 14px; line-height: 1.5; }
+.local-mapa .leaflet-popup-content a { color: var(--vermelho); }
+
+@media (max-width: 900px) {
+  .local-layout { grid-template-columns: 1fr; gap: 24px; }
+  .local-mapa { min-height: 360px; }
+  .local-lugares button span { font-size: 11px; }
+}
+
 .casa-convite {
   display: flex;
   flex-wrap: wrap;
