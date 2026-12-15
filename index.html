@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://pelucioo.github.io/rep.matadouro/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="style.css?v=51">
+  <link rel="stylesheet" href="style.css?v=52">
 </head>
 <body>
 <a class="pular" href="#historia">Pular para o conteúdo</a>
@@ -631,6 +631,7 @@ function passarComCliqueOuArraste(area, passar) {
   const barra = document.querySelector(".navbar");
   const botao = barra.querySelector(".menu-toggle");
   const abrir = sim => {
+    if (sim) document.documentElement.style.setProperty("--altura-nav", barra.offsetHeight + "px");
     barra.classList.toggle("aberto", sim);
     document.body.classList.toggle("menu-aberto", sim);
     botao.setAttribute("aria-expanded", String(sim));

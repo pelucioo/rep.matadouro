@@ -1500,7 +1500,7 @@ body {
     justify-content: flex-start;
     order: 3;
     width: 100%;
-    min-height: calc(100svh - 72px - 120px);
+    min-height: calc(100svh - var(--altura-nav, 72px) - 120px);
     padding-top: 16px;
   }
 
@@ -1521,6 +1521,17 @@ body {
 
   body.menu-aberto {
     overflow: hidden;
+    /* o cabeçalho sai do fluxo ao ficar fixo; guarda o espaço dele para a página não pular */
+    padding-top: var(--altura-nav, 72px);
+  }
+
+  /* Aberto, o menu cobre a tela onde a pessoa estiver, e não só no topo da página */
+  .navbar.aberto {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 100;
   }
 
   /* Título da capa menor no celular (pedido do usuário); 72px continua no computador */
