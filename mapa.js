@@ -6,9 +6,9 @@
   const lugares = {
     casa:       { nome: "República Matadouro", info: "R. Rafael de Abreu Sampaio Vidal, 2411 · Centro", pos: [-22.0072383, -47.8832492], casa: true },
     jau:        { nome: "Jaú Serve", info: "Mercado mais próximo · 13 min a pé", pos: [-22.004746, -47.890468], lado: "cima" },
-    rodoviaria: { nome: "Rodoviária", info: "11 min a pé", pos: [-22.0054, -47.88953], lado: "baixo-esq" },
-    usp:        { nome: "USP", info: "7 min de bike · 28 min a pé", pos: [-22.0041141, -47.8984947], lado: "esq" },
-    ufscar:     { nome: "UFSCar", info: "De ônibus, com ponto perto de casa", pos: [-21.9839942, -47.8815371] }
+    rodoviaria: { nome: "Rodoviária", info: "11 min a pé", pos: [-22.0054, -47.88953], lado: "" },
+    usp:        { nome: "USP", info: "Entrada da Matemática (ICMC) · 19 min a pé · 5 min de bike", pos: [-22.0062972, -47.8952052], lado: "esq" },
+    ufscar:     { nome: "UFSCar", info: "De ônibus, com ponto perto de casa", pos: [-21.9839942, -47.8815371], lado: "esq" }
   };
 
   const toque = window.matchMedia("(pointer: coarse)").matches;
@@ -28,7 +28,7 @@
   const marcadores = {};
   Object.entries(lugares).forEach(([id, l]) => {
     const icone = l.casa
-      ? L.divIcon({ className: "pino pino-casa", html: '<img src="img/logo.webp" alt="">', iconSize: [56, 56], iconAnchor: [28, 28], popupAnchor: [0, -30] })
+      ? L.divIcon({ className: "pino pino-casa", html: '<img src="img/logo.webp" alt="">', iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -24] })
       : L.divIcon({ className: "pino" + (l.lado ? " pino-" + l.lado : ""), html: '<span class="pino-ponto"></span><span class="pino-nome">' + l.nome + "</span>", iconSize: [14, 14], iconAnchor: [7, 7], popupAnchor: [0, -10] });
     const rota = "https://www.google.com/maps/dir/?api=1&origin=" + lugares.casa.pos.join(",") + "&destination=" + l.pos.join(",") + "&travelmode=walking";
     const popup = "<strong>" + l.nome + "</strong><br>" + l.info + (l.casa ? "" : '<br><a href="' + rota + '" target="_blank" rel="noopener">como chegar ↗</a>');
@@ -38,14 +38,15 @@
   });
 
   const todos = L.latLngBounds(Object.values(lugares).map(l => l.pos));
-  const enquadrar = () => mapa.fitBounds(todos, { padding: [40, 40], animate: false });
+  const enquadrar = () => mapa.fitBounds(todos, { paddingTopLeft: [48, 30], paddingBottomRight: [30, 30], animate: false });
   enquadrar();
 
   // O mapa nasce dentro de um painel escondido (no computador); refaz as medidas quando aparece ou muda de tamanho.
-  let largura = 0;
+  let medida = "";
   new ResizeObserver(() => {
-    if (!el.offsetWidth || el.offsetWidth === largura) return;
-    largura = el.offsetWidth;
+    const agora = el.offsetWidth + "x" + el.offsetHeight;
+    if (!el.offsetWidth || agora === medida) return;
+    medida = agora;
     mapa.invalidateSize();
     enquadrar();
   }).observe(el);

@@ -1248,22 +1248,23 @@ body.presentation {
 .pino-baixo .pino-nome { left: -4px; top: 18px; }
 .pino-cima .pino-nome { left: -4px; top: -26px; }
 .pino-baixo-esq .pino-nome { left: auto; right: -4px; top: 18px; }
+.pino-cima-esq .pino-nome { left: auto; right: -4px; top: -26px; }
 .local-mapa .leaflet-tile-pane { filter: grayscale(1) contrast(1.05); }
 .pino-casa img {
-  width: 56px;
-  height: 56px;
+  width: 44px;
+  height: 44px;
   object-fit: contain;
   border-radius: 50%;
   background: var(--preto);
   border: 3px solid var(--vermelho);
-  padding: 6px;
+  padding: 5px;
 }
 .local-mapa .leaflet-popup-content { font-family: 'Garet'; font-size: 14px; line-height: 1.5; }
 .local-mapa .leaflet-popup-content a { color: var(--vermelho); }
 
 @media (max-width: 900px) {
   .local-layout { grid-template-columns: 1fr; gap: 24px; }
-  .local-mapa { min-height: 360px; }
+  .local-mapa { min-height: 480px; }
   .local-lugares button span { font-size: 11px; }
 }
 
