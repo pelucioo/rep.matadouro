@@ -1145,6 +1145,14 @@ body.presentation {
   .caixinha-valor { margin-top: 0; }
 }
 
+/* Lista longa das compras: em texto normal, não em maiúsculas, para ler com facilidade */
+.casa-lista {
+  font-family: 'Garet';
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--preto);
+}
+
 .casa-convite {
   display: flex;
   flex-wrap: wrap;
