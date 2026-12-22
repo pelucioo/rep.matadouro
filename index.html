@@ -194,10 +194,11 @@
       </div>
 
       <div class="eventos-grid">
-        <article class="evento">
-          <div class="media" data-label="img/evento1.jpg"><img src="img/evento1.jpg" alt="Churrasco de Ex-moradores"></div>
+        <article class="evento evento-abre">
+          <div class="media"><img src="img/churras-ex/2024/01-p.jpg" alt="Moradores e ex-moradores reunidos no churrasco de 2024"></div>
           <h3>Churrasco de Ex-moradores</h3>
           <p>Realizado anualmente, é um momento único para reencontrar quem já passou pela casa e trocar experiências valiosas com aqueles que já viveram o que estamos passando hoje.</p>
+          <button type="button" class="evento-mais" data-abre="churras-ex" aria-haspopup="dialog">ver fotos <span aria-hidden="true">→</span></button>
         </article>
 
         <article class="evento">
@@ -871,9 +872,56 @@ function passarComCliqueOuArraste(area, passar) {
   </div>
 </dialog>
 
+<!-- ================= CHURRASCO DE EX-MORADORES: EDIÇÕES ================= -->
+<dialog id="churras-ex" class="mv" aria-labelledby="ce-titulo">
+  <div class="mv-caixa">
+    <header class="mv-topo">
+      <h2 id="ce-titulo" class="mv-titulo">Churrasco de Ex-moradores</h2>
+      <button type="button" class="mv-fechar" aria-label="Fechar">×</button>
+    </header>
+
+    <p class="mv-intro">Todo ano, quem mora e quem já morou na Matadouro se encontra para um churrasco.</p>
+
+    <div class="mv-anos" role="tablist" aria-label="Edições">
+      <button type="button" role="tab" id="ce-tab-2025" aria-controls="ce-2025" aria-selected="true">2025</button>
+      <button type="button" role="tab" id="ce-tab-2024" aria-controls="ce-2024" aria-selected="false">2024</button>
+    </div>
+
+    <section class="mv-edicao" id="ce-2025" role="tabpanel" aria-labelledby="ce-tab-2025">
+      <ul class="mv-galeria">
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/01.jpg"><img src="img/churras-ex/2025/01-p.jpg" alt="Grupo de amigas na frente da bandeira da Matadouro" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/02.jpg"><img src="img/churras-ex/2025/02-p.jpg" alt="Quatro amigos mostrando os números das camisetas" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/03.jpg"><img src="img/churras-ex/2025/03-p.jpg" alt="Quatro amigos posando na frente da bandeira" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/04.jpg"><img src="img/churras-ex/2025/04-p.jpg" alt="Cinco amigos abraçados na frente da bandeira" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/05.jpg"><img src="img/churras-ex/2025/05-p.jpg" alt="Convidado de camiseta vermelha fazendo sinal de paz" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/07.jpg"><img src="img/churras-ex/2025/07-p.jpg" alt="Três amigos abraçados na frente da bandeira" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/08.jpg"><img src="img/churras-ex/2025/08-p.jpg" alt="Três amigos posando com tacos de sinuca" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/09.jpg"><img src="img/churras-ex/2025/09-p.jpg" alt="Quatro amigos fazendo pose" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/10.jpg"><img src="img/churras-ex/2025/10-p.jpg" alt="Convidado com a camiseta preta da Matadouro" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2025/11.jpg"><img src="img/churras-ex/2025/11-p.jpg" alt="Turma na piscina durante a tarde" loading="lazy"></button></li>
+      </ul>
+    </section>
+
+    <section class="mv-edicao" id="ce-2024" role="tabpanel" aria-labelledby="ce-tab-2024" hidden>
+      <ul class="mv-galeria">
+        <li class="largo"><button type="button" class="mv-foto" data-grande="img/churras-ex/2024/01.jpg"><img src="img/churras-ex/2024/01.jpg" alt="Moradores e ex-moradores reunidos no gramado" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2024/02.jpg"><img src="img/churras-ex/2024/02-p.jpg" alt="Foto geral da turma na beira da piscina" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2024/03.jpg"><img src="img/churras-ex/2024/03-p.jpg" alt="Sete amigos abraçados no gramado" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2024/04.jpg"><img src="img/churras-ex/2024/04-p.jpg" alt="Grupo sorrindo com camisetas e shorts da Matadouro" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-ex/2024/05.jpg"><img src="img/churras-ex/2024/05-p.jpg" alt="Estátua do Cristo vestida com a camiseta da Matadouro" loading="lazy"></button></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="mv-zoom" hidden>
+    <button type="button" class="mv-fechar mv-zoom-fechar" aria-label="Fechar foto">×</button>
+    <p class="mv-zoom-conta" aria-live="polite"></p>
+  </div>
+</dialog>
+
 <script>
-// Painéis da Mataverso e do Mata as Aulas: abrem pelo cartão em Eventos, trocam de edição por abas e ampliam as fotos
-["mataverso", "mata-aulas"].forEach(id => {
+// Painéis da Mataverso, do Mata as Aulas e do Churrasco de Ex-moradores: abrem pelo cartão em Eventos, trocam de edição por abas e ampliam as fotos
+["mataverso", "mata-aulas", "churras-ex"].forEach(id => {
   const dlg = document.getElementById(id);
   const abrir = document.querySelector('[data-abre="' + id + '"]');
   if (!dlg || !abrir || !dlg.showModal) return;
