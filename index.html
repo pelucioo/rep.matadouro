@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://pelucioo.github.io/rep.matadouro/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="style.css?v=52">
+  <link rel="stylesheet" href="style.css?v=53">
 </head>
 <body>
 <a class="pular" href="#historia">Pular para o conteúdo</a>
@@ -327,6 +327,7 @@
                 <p class="dep-turma">Product Manager · Educbank</p>
               </div>
             </article>
+            <!-- Próximos depoimentos: preencher, tirar de dentro deste comentário e as bolinhas voltam sozinhas
             <article class="dep-slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
               <div class="media" data-label="img/depoimento2.jpg"><img src="img/depoimento2.jpg" alt="Foto do ex-morador" loading="lazy" draggable="false"></div>
               <div class="dep-texto">
@@ -343,6 +344,7 @@
                 <p class="dep-turma">Turma · empresa</p>
               </div>
             </article>
+            -->
           </div>
           <div class="dep-dots" role="group" aria-label="Escolher depoimento"></div>
         </div>
@@ -561,6 +563,17 @@ function passarComCliqueOuArraste(area, passar) {
   const slides = [...trilho.children];
   const dots = caixa.querySelector(".dep-dots");
   let atual = 0;
+  slides.forEach((s, i) => s.setAttribute("aria-label", (i + 1) + " de " + slides.length));
+
+  // Com um depoimento só não há o que trocar: fica parado, sem bolinhas
+  if (slides.length < 2) {
+    if (slides[0]) slides[0].classList.add("ativo");
+    caixa.classList.add("unico");
+    caixa.removeAttribute("tabindex");
+    caixa.removeAttribute("aria-roledescription");
+    dots.hidden = true;
+    return;
+  }
 
   slides.forEach((_, i) => {
     const b = document.createElement("button");

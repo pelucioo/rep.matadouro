@@ -610,6 +610,16 @@ img {
   user-select: none;
 }
 
+/* Um depoimento só: sem trocar, sem bolinhas, texto selecionável */
+.dep-carrossel.unico {
+  cursor: auto;
+  user-select: auto;
+}
+
+.dep-carrossel.unico .dep-dots {
+  display: none;
+}
+
 .dep-carrossel.arrastando {
   cursor: grabbing;
 }
