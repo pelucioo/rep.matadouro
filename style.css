@@ -2383,3 +2383,15 @@ html.mv-aberto { overflow: hidden; }
   #mataverso .mv-anos { gap: 8px; }
   #mataverso .mv-anos button { flex: 1 1 0; padding-inline: 0; }
 }
+
+/* Topo arredondado em todas as seções: cada uma sobe 40px sobre a anterior (.rounded-top) */
+body:not(.presentation) #casa { overflow: hidden; }
+
+/* Eventos é preta como o menu: no computador, os cantos mostram o vermelho da seção anterior para a curva aparecer */
+.presentation #eventos {
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 100% 100%, var(--preto) 39.5px, var(--vermelho) 40.5px) 0 0 / 40px 40px no-repeat,
+    radial-gradient(circle at 0 100%, var(--preto) 39.5px, var(--vermelho) 40.5px) 100% 0 / 40px 40px no-repeat,
+    var(--preto);
+}
