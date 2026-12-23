@@ -2377,3 +2377,9 @@ html.mv-aberto { overflow: hidden; }
   position: absolute;
   inset: -7px;
 }
+
+/* Mataverso no celular: as quatro edições cabem numa linha só */
+@media (max-width: 600px) {
+  #mataverso .mv-anos { gap: 8px; }
+  #mataverso .mv-anos button { flex: 1 1 0; padding-inline: 0; }
+}
