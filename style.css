@@ -1636,6 +1636,7 @@ body {
     margin: 0 -5.5% 56px;
     padding: 0 5.5%;
     overflow-x: auto;
+    overflow-y: hidden; /* só anda para os lados: não corta o topo das fotos */
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 5.5%;
     overscroll-behavior-x: contain;
