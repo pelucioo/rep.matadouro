@@ -201,10 +201,11 @@
           <button type="button" class="evento-mais" data-abre="churras-ex" aria-haspopup="dialog">ver fotos <span aria-hidden="true">→</span></button>
         </article>
 
-        <article class="evento">
-          <div class="media" data-label="img/evento2.jpg"><img src="img/evento2.jpg" alt="Churrasco das Famílias"></div>
+        <article class="evento evento-abre">
+          <div class="media"><img src="img/churras-familias/2026/05-p.jpg" alt="Famílias na mesa do churrasco de 2026, com a bandeira da Matadouro ao fundo"></div>
           <h3>Churrasco das Famílias</h3>
           <p>Trazemos nossos familiares para comemorar conosco e reafirmar que a Matadouro é, de fato, uma verdadeira extensão das nossas casas.</p>
+          <button type="button" class="evento-mais" data-abre="churras-familias" aria-haspopup="dialog">ver fotos <span aria-hidden="true">→</span></button>
         </article>
 
         <article class="evento destaque evento-abre">
@@ -961,9 +962,50 @@ function passarComCliqueOuArraste(area, passar) {
   </div>
 </dialog>
 
+<!-- ================= CHURRASCO DAS FAMÍLIAS: EDIÇÕES ================= -->
+<dialog id="churras-familias" class="mv" aria-labelledby="cf-titulo">
+  <div class="mv-caixa">
+    <header class="mv-topo">
+      <h2 id="cf-titulo" class="mv-titulo">Churrasco das Famílias</h2>
+      <button type="button" class="mv-fechar" aria-label="Fechar">×</button>
+    </header>
+
+    <p class="mv-intro">O dia em que nossos familiares vêm almoçar e comemorar com a gente.</p>
+
+    <div class="mv-anos" role="tablist" aria-label="Edições">
+      <button type="button" role="tab" id="cf-tab-2026" aria-controls="cf-2026" aria-selected="true">2026</button>
+    </div>
+
+    <section class="mv-edicao" id="cf-2026" role="tabpanel" aria-labelledby="cf-tab-2026">
+      <ul class="mv-galeria">
+        <li class="largo"><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/01.jpg"><img src="img/churras-familias/2026/01.jpg" alt="Moradores e familiares em volta da mesa, com a bandeira da Matadouro ao fundo" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/02.jpg"><img src="img/churras-familias/2026/02-p.jpg" alt="Família de um morador reunida embaixo da árvore" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/03.jpg"><img src="img/churras-familias/2026/03-p.jpg" alt="Mesa comprida cheia de gente almoçando" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/04.jpg"><img src="img/churras-familias/2026/04-p.jpg" alt="Morador abraçado com a família na frente da churrasqueira" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/05.jpg"><img src="img/churras-familias/2026/05-p.jpg" alt="Famílias na mesa, com a bandeira da Matadouro ao fundo" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/06.jpg"><img src="img/churras-familias/2026/06-p.jpg" alt="Morador cortando a carne do churrasco" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/07.jpg"><img src="img/churras-familias/2026/07-p.jpg" alt="Duas pessoas sorrindo, com as mesas cheias ao fundo" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/08.jpg"><img src="img/churras-familias/2026/08-p.jpg" alt="Quatro pessoas conversando na mesa" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/09.jpg"><img src="img/churras-familias/2026/09-p.jpg" alt="Duas pessoas abraçadas na mesa do almoço" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/10.jpg"><img src="img/churras-familias/2026/10-p.jpg" alt="Duas amigas abraçadas na mesa" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/11.jpg"><img src="img/churras-familias/2026/11-p.jpg" alt="Selfie de seis amigos na mesa" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/12.jpg"><img src="img/churras-familias/2026/12-p.jpg" alt="Duas pessoas abraçadas no quintal" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/13.jpg"><img src="img/churras-familias/2026/13-p.jpg" alt="Duas pessoas posando na frente da bandeira da Matadouro" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/14.jpg"><img src="img/churras-familias/2026/14-p.jpg" alt="Dois amigos abraçados sorrindo" loading="lazy"></button></li>
+        <li><button type="button" class="mv-foto" data-grande="img/churras-familias/2026/15.jpg"><img src="img/churras-familias/2026/15-p.jpg" alt="Quatro amigos sentados na varanda" loading="lazy"></button></li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="mv-zoom" hidden>
+    <button type="button" class="mv-fechar mv-zoom-fechar" aria-label="Fechar foto">×</button>
+    <p class="mv-zoom-conta" aria-live="polite"></p>
+  </div>
+</dialog>
+
 <script>
-// Painéis da Mataverso, do Mata as Aulas e do Churrasco de Ex-moradores: abrem pelo cartão em Eventos, trocam de edição por abas e ampliam as fotos
-["mataverso", "mata-aulas", "churras-ex"].forEach(id => {
+// Painéis da Mataverso, do Mata as Aulas e dos churrascos: abrem pelo cartão em Eventos, trocam de edição por abas e ampliam as fotos
+["mataverso", "mata-aulas", "churras-ex", "churras-familias"].forEach(id => {
   const dlg = document.getElementById(id);
   const abrir = document.querySelector('[data-abre="' + id + '"]');
   if (!dlg || !abrir || !dlg.showModal) return;
