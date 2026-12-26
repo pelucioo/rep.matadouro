@@ -3,7 +3,7 @@
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const alvos = [
-    ".hero-content > *", ".titulo", ".subtitulo", ".numeros > li", ".texto-formatado > p", ".pilares > li",
+    ".hero-content > *", ".titulo", ".subtitulo", ".numeros > li", ".texto-formatado > p", ".historia-foto", ".pilares > li",
     ".casa-galeria", ".casa-controles", ".casa-itens > li", ".caixinha-col", ".caixinha-valor", ".local-layout", ".casa-convite", ".eventos-grid > *", ".escola-titulo", ".escola-areas > li", ".frase", ".artistas > *",
     ".empresas-intro", ".marquee", ".depoimentos"
   ].map(s => "[data-slide] " + s).join(",");

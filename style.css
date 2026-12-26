@@ -2386,3 +2386,203 @@ html.mv-aberto { overflow: hidden; }
 
 /* Topo arredondado em todas as seções: cada uma sobe 40px sobre a anterior (.rounded-top) */
 body:not(.presentation) #casa { overflow: hidden; }
+
+
+/* ================= REVISÃO DE DESIGN ================= */
+
+/* Botões de ação: cheio (principal) e só contorno (secundário) */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 2px solid transparent;
+  border-radius: 25px;
+  font-family: 'Garet';
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--branco);
+  touch-action: manipulation;
+  transition: background .2s, color .2s, transform .15s;
+}
+.botao:active { transform: scale(.97); }
+.botao-cheio { background: var(--vermelho); }
+.botao-linha { border-color: var(--branco); }
+@media (hover: hover) and (pointer: fine) {
+  .botao-cheio:hover { background: var(--branco); color: var(--vermelho); }
+  .botao-linha:hover { background: var(--branco); color: var(--preto); }
+}
+
+/* Capa: sombra também pela esquerda, atrás do título */
+.hero-carrossel::after {
+  background:
+    linear-gradient(to right, rgba(0,0,0,.6), transparent 60%),
+    linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.1) 60%);
+}
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+/* no computador o botão da visita já está sempre visível no menu */
+@media (min-width: 761px) { .so-celular { display: none; } }
+@media (max-width: 760px) {
+  .hero-acoes { display: grid; width: max-content; margin-top: 20px; }
+  .hero-acoes .botao { padding: 0 18px; }
+}
+
+/* História: foto das gerações e pilares como faixa (pareciam botões) */
+.historia-foto { aspect-ratio: 1600 / 603; margin-bottom: 70px; }
+.pilares {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 900px;
+  margin: 60px auto 0;
+  border-top: 2px solid var(--preto);
+  border-bottom: 2px solid var(--preto);
+}
+.pilares li {
+  padding: 24px 8px;
+  border-radius: 0;
+  background: none;
+  color: var(--preto);
+  text-align: center;
+}
+.pilares li + li { border-left: 2px solid var(--preto); }
+@media (max-width: 760px) {
+  .historia-foto { aspect-ratio: 2 / 1; margin-bottom: 48px; }
+  .numeros { margin-bottom: 48px; }
+  .pilares li { letter-spacing: 1px; padding: 20px 4px; }
+}
+
+/* Casa: textos pequenos em branco (o preto sobre vermelho lia mal) e uma largura só */
+.casa-info > .subtitulo { margin-top: 0; }
+.casa-itens span,
+.casa-lista,
+.local-lugares button span { color: var(--branco); }
+.casa-itens li,
+.casa-itens li:not(:nth-child(4n + 1)) { border-left: 0; }
+.casa-itens li.largo { grid-column: span 2; }
+.casa-itens li.inteiro {
+  grid-column: 1 / -1;
+  border-left: 0;
+  display: grid;
+  grid-template-columns: calc(25% - 11px) minmax(0, 1fr); /* alinha com a segunda coluna */
+  column-gap: 0;
+}
+.casa-itens .inteiro .casa-lista { grid-area: 1 / 2 / 3 / 3; align-self: center; padding-left: 22px; }
+.casa-local { max-width: 1100px; margin-inline: auto; }
+
+/* Caixinha: painel preto, com o valor e o convite juntos */
+.caixinha {
+  padding: 56px;
+  border-radius: 40px;
+  background: var(--preto);
+}
+.caixinha ul,
+.caixinha li { border-color: rgba(255,255,255,.22); }
+.caixinha li:last-child { border-bottom: 0; }
+.caixinha ul { border-top-color: var(--vermelho); }
+.caixinha .caixinha-valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 2px solid var(--vermelho);
+  text-align: left;
+}
+.caixinha .caixinha-valor p { font-size: 22.7px; letter-spacing: -0.88px; }
+.caixinha .caixinha-valor strong { color: var(--vermelho); white-space: nowrap; }
+
+/* Lugar escolhido no mapa: linha preenchida */
+.local-lugares button { padding-inline: 14px; transition: background .2s; }
+.local-lugares button[aria-pressed="true"] { background: var(--preto); box-shadow: none; }
+
+@media (max-width: 900px) {
+  .casa-info { padding-top: 24px; }
+  .casa-itens li:nth-child(2n) { border-left: 2px solid var(--preto); }
+  .casa-itens li.largo,
+  .casa-itens li.inteiro { border-left: 0; }
+  .casa-itens li.inteiro { display: flex; }
+  .casa-itens .inteiro .casa-lista { padding-left: 0; align-self: auto; }
+  .caixinha { padding: 36px 24px; border-radius: 28px; gap: 40px; }
+  .caixinha .caixinha-valor { margin-top: 0; padding-top: 28px; }
+  .caixinha .caixinha-valor .botao { width: 100%; }
+}
+
+/* Eventos: fotos grandes, duas por linha, com os botões alinhados */
+@media (min-width: 901px) {
+  .eventos-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px 30px;
+  }
+  .evento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    gap: 14px 32px;
+    align-items: start;
+  }
+  .evento .media { grid-column: 1 / -1; aspect-ratio: auto; height: 400px; }
+  .evento h3 { grid-column: 1 / -1; }
+  .evento-mais { align-self: start; }
+}
+.evento-mais { min-height: 44px; }
+
+/* Artistas logo depois das festas; a parte da escola fecha a seção */
+.artistas { margin-bottom: 100px; }
+.escola { border-bottom: 0; padding-bottom: 0; }
+.escola-areas h4 { color: var(--branco); }
+@media (max-width: 760px) {
+  .artistas { margin-bottom: 64px; }
+  #eventos .subtitulo { margin: 64px 0 32px; }
+}
+
+/* Rodapé com endereço e Instagram */
+.rodape-dados { font-style: normal; line-height: 1.6; }
+@media (max-width: 760px) {
+  .rodape-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* ================= DIAGRAMAÇÃO ================= */
+
+/* Justificado sem buracos: separa sílabas (as do texto estão marcadas com &shy;) */
+.texto-formatado p {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+}
+.evento p,
+.escola-areas p,
+.casa-lista,
+.frase { text-wrap: pretty; }
+
+/* Casa: mesmas margens do menu e das outras seções */
+.casa-itens,
+.caixinha,
+.casa-local { max-width: 1200px; }
+@media (min-width: 901px) {
+  .casa-titulo,
+  .comodos,
+  .casa-controles { padding-left: max(5vw, calc((100vw - 1200px) / 2)); }
+}
+
+/* Linhas curtas com quebra equilibrada */
+.subtitulo,
+.numeros span,
+.empresas-intro,
+.frase { text-wrap: balance; }
+
+/* Celular: o cômodo aberto fica sublinhado, sem o traço que ocupava uma linha inteira */
+@media (max-width: 900px) {
+  .comodos button[aria-current="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .comodos button[aria-current="true"]::before { width: 0; margin-right: 0; }
+}
