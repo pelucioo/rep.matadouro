@@ -1075,14 +1075,8 @@ body.presentation {
   min-height: 0;
 }
 
-/* Telas baixas no computador: cômodos em duas colunas para tudo caber sem rolar */
+/* Telas baixas no computador: menos espaço em cima do título */
 @media (min-width: 901px) and (max-height: 860px) {
-  .comodos {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    column-gap: 32px;
-  }
-
   .casa-titulo {
     padding-top: 40px;
   }
@@ -2585,4 +2579,25 @@ body:not(.presentation) #casa { overflow: hidden; }
     text-underline-offset: 6px;
   }
   .comodos button[aria-current="true"]::before { width: 0; margin-right: 0; }
+}
+
+/* Lista de cômodos sempre em uma coluna; com mais cômodos ou tela baixa,
+   as linhas ficam mais juntas e a área cresce em vez de cortar o texto */
+@media (min-width: 901px) {
+  .presentation #casa .casa-layout { min-height: max-content; }
+}
+@media (min-width: 901px) and (max-height: 860px) {
+  .comodos { padding-top: 12px; padding-bottom: 12px; }
+  .comodos button { min-height: 34px; }
+}
+
+/* Janelas estreitas no computador: o botão da visita passava da borda do menu */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .nav-inner { gap: 12px; }
+  .menu a { margin: 0 6px; }
+}
+
+/* Janelas até 900px: a área cresce com a foto, senão a lista caía em cima dela */
+@media (max-width: 900px) {
+  .presentation #casa .casa-layout { height: auto; }
 }
