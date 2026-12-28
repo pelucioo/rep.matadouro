@@ -2426,7 +2426,7 @@ body:not(.presentation) #casa { overflow: hidden; }
 }
 
 /* História: foto das gerações e pilares como faixa (pareciam botões) */
-.historia-foto { aspect-ratio: 1600 / 603; margin-bottom: 70px; }
+.historia-foto { aspect-ratio: 1280 / 580; margin-bottom: 70px; }
 .pilares {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2445,7 +2445,7 @@ body:not(.presentation) #casa { overflow: hidden; }
 }
 .pilares li + li { border-left: 2px solid var(--preto); }
 @media (max-width: 760px) {
-  .historia-foto { aspect-ratio: 2 / 1; margin-bottom: 48px; }
+  .historia-foto { margin-bottom: 48px; }
   .numeros { margin-bottom: 48px; }
   .pilares li { letter-spacing: 1px; padding: 20px 4px; }
 }
