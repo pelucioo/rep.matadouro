@@ -2601,3 +2601,38 @@ body:not(.presentation) #casa { overflow: hidden; }
 @media (max-width: 900px) {
   .presentation #casa .casa-layout { height: auto; }
 }
+
+/* ================= MENU TRANSPARENTE NA CAPA ================= */
+
+.navbar { transition: background-color .35s ease; }
+.navbar.sobre-capa:not(.aberto) { background-color: transparent; }
+
+/* Computador: a capa ocupa a tela toda, por trás do menu; as outras seções começam embaixo dele */
+.slide-stage { top: 0; }
+.presentation .slide-panel:not(.hero) {
+  top: var(--nav, 88px);
+  height: calc(100% - var(--nav, 88px));
+}
+
+/* Celular e tablet: a capa sobe para trás do menu */
+body:not(.presentation) .hero {
+  margin-top: calc(-1 * var(--altura-nav, 88px));
+  height: calc(560px + var(--altura-nav, 88px));
+}
+@media (max-width: 760px) {
+  body:not(.presentation) .hero {
+    margin-top: calc(-1 * var(--altura-nav, 72px));
+    height: calc(100svh + 40px);
+    max-height: 972px;
+  }
+}
+
+/* Sombra no topo da foto, para o menu ficar legível em qualquer uma */
+.hero-carrossel::after {
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.7), transparent 190px),
+    linear-gradient(to right, rgba(0,0,0,.6), transparent 60%),
+    linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.1) 60%);
+}
+/* No celular a sombra acompanha o menu enquanto a foto rola por trás dele */
+body:not(.presentation) .navbar.sobre-capa { background-image: linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,.35) 70%, transparent); }

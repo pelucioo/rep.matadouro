@@ -18,7 +18,7 @@
   if (rodape) panels[panels.length - 1].append(rodape);
   main.remove();
 
-  const fit = () => { stage.style.top = nav.offsetHeight + "px"; document.body.style.setProperty("--nav", nav.offsetHeight + "px"); };
+  const fit = () => { document.body.style.setProperty("--nav", nav.offsetHeight + "px"); };
   fit();
   addEventListener("resize", fit);
 
@@ -30,7 +30,11 @@
   let current = Math.max(0, indexOf(location.hash)), busy = false;
   let wheelSum = 0, lastWheel = 0, lastDirection = 0, wheelReadyAt = 0;
 
+  // Na capa o menu fica transparente por cima da foto; nas outras seções volta a ser preto
+  const menuSobreCapa = i => nav.classList.toggle("sobre-capa", panels[i].id === "inicio");
+
   const sync = () => {
+    menuSobreCapa(current);
     menu.forEach(a => {
       if (a.hash === "#" + panels[current].id) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
@@ -43,6 +47,7 @@
   const show = async (index, updateURL = true, focus = false) => {
     if (busy || index < 0 || index >= panels.length || index === current) return;
     busy = true; wheelSum = 0;
+    menuSobreCapa(index);
     const old = panels[current], incoming = panels[index], direction = index > current ? 1 : -1;
     const hadFocus = old.contains(document.activeElement);
     old.inert = true; incoming.hidden = false; incoming.inert = true; incoming.scrollTop = 0; incoming.style.zIndex = "2";
